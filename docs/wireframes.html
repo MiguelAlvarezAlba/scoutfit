@@ -1,0 +1,631 @@
+<title>Wireframes ScoutFit</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&family=Kalam:wght@400;700&display=swap">
+<style>
+/* Layout: hoja de diseño — cabecera, mapa de navegación y rejilla de pantallas agrupadas por módulo */
+:root{
+  --bg:#f4f6f9; --paper:#ffffff; --ink:#1d2330; --muted:#677184; --line:#b9c0cc;
+  --fill:#e4e8ee; --fill2:#d3d9e2; --pen:#2563c9; --lock:#a6530a;
+  --f-display:"Space Grotesk",system-ui,sans-serif;
+  --f-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-hand:"Kalam","Comic Sans MS",cursive;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#13161c; --paper:#1b1f27; --ink:#e3e7ee; --muted:#98a1b1; --line:#454d5c;
+  --fill:#272d38; --fill2:#333b48; --pen:#7aa5ff; --lock:#f0a259; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#13161c; --paper:#1b1f27; --ink:#e3e7ee; --muted:#98a1b1; --line:#454d5c;
+  --fill:#272d38; --fill2:#333b48; --pen:#7aa5ff; --lock:#f0a259; color-scheme:dark}
+
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);line-height:1.5}
+.wrap{max-width:1240px;margin:0 auto;padding-block:40px 64px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  display:flex;flex-direction:column;gap:48px}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0}
+header.top{display:flex;flex-direction:column;gap:10px;max-width:70ch}
+header.top h1{font-size:2.2rem}
+.eyebrow{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.lead{color:var(--muted);margin:0}
+.legend{display:flex;flex-wrap:wrap;gap:10px 22px;font-size:.85rem;color:var(--muted);align-items:center}
+.legend span{display:inline-flex;gap:6px;align-items:center}
+
+section.block{display:flex;flex-direction:column;gap:18px}
+section.block>h2{font-size:1.4rem}
+.map{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:16px;overflow-x:auto}
+.map pre.mermaid{margin:0;min-width:900px;background:transparent}
+.note{font-family:var(--f-hand);color:var(--pen);font-size:1.05rem;margin:0}
+
+.group{display:flex;flex-direction:column;gap:16px}
+.group h2{font-size:1.25rem;border-bottom:1px solid var(--line);padding-bottom:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr));gap:28px;align-items:start}
+
+.screen{display:flex;flex-direction:column;gap:10px;min-width:0}
+.screen-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px}
+.screen-head h3{font-size:1.05rem}
+.sid{font-family:var(--f-display);font-weight:700;color:var(--pen)}
+.file{font-size:.78rem;color:var(--muted);font-family:ui-monospace,Consolas,monospace}
+.lock{font-size:.72rem;color:var(--lock);border:1px dashed var(--lock);border-radius:4px;padding:0 6px;letter-spacing:.03em}
+
+/* marco de navegador */
+.frame{background:var(--paper);border:2px solid var(--ink);border-radius:8px;overflow:hidden;font-size:.82rem}
+.bar{display:flex;gap:6px;align-items:center;padding:6px 10px;border-bottom:2px solid var(--ink);background:var(--fill)}
+.bar i{width:9px;height:9px;border-radius:50%;border:1.5px solid var(--ink);display:block}
+.bar .url{flex:1;margin-left:8px;border:1.5px solid var(--line);border-radius:4px;padding:0 8px;color:var(--muted);font-size:.72rem;background:var(--paper);min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.nav{display:flex;flex-wrap:wrap;gap:4px 14px;padding:8px 14px;border-bottom:1.5px solid var(--line);align-items:center}
+.nav b{font-family:var(--f-display);margin-right:auto}
+.nav span{color:var(--muted)}
+.nav .on{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.body{padding:14px;display:flex;flex-direction:column;gap:12px;position:relative}
+.wf-h1{font-family:var(--f-display);font-size:1.15rem;font-weight:700}
+.wf-h2{font-family:var(--f-display);font-size:.95rem;font-weight:700}
+.muted{color:var(--muted)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.row.sp{justify-content:space-between}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.cols3{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px}
+
+.field{display:flex;flex-direction:column;gap:3px;min-width:0}
+.field label{font-size:.72rem;font-weight:600;color:var(--muted)}
+.input{border:1.5px solid var(--line);border-radius:4px;height:26px;padding:0 8px;display:flex;align-items:center;color:var(--muted);font-size:.75rem;background:var(--paper);overflow:hidden;white-space:nowrap}
+.input.sel::after{content:"▾";margin-left:auto}
+.input.area{height:44px;align-items:flex-start;padding-top:4px}
+.slider{height:6px;border-radius:3px;background:var(--fill2);position:relative;margin:10px 0}
+.slider::after{content:"";position:absolute;left:var(--v,60%);top:-5px;width:14px;height:14px;border-radius:50%;border:2px solid var(--ink);background:var(--paper);transform:translateX(-50%)}
+.checks{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:.75rem;color:var(--muted)}
+.checks span::before{content:"☐ "}
+.btn{display:inline-flex;align-items:center;gap:6px;border:2px solid var(--ink);border-radius:5px;padding:3px 12px;font-weight:600;font-size:.78rem;background:var(--fill2)}
+.btn.ghost{background:transparent;border-style:dashed}
+.link{text-decoration:underline;text-underline-offset:3px}
+.fsec{font-size:.7rem;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);font-weight:600;border-bottom:1px dashed var(--line);padding-bottom:2px}
+
+.img{background:var(--fill);border:1.5px solid var(--line);position:relative;overflow:hidden;flex:none}
+.img::before,.img::after{content:"";position:absolute;inset:0;background:linear-gradient(to top right,transparent calc(50% - .75px),var(--line) calc(50% - .75px),var(--line) calc(50% + .75px),transparent calc(50% + .75px))}
+.img::after{background:linear-gradient(to top left,transparent calc(50% - .75px),var(--line) calc(50% - .75px),var(--line) calc(50% + .75px),transparent calc(50% + .75px))}
+.chart{background:var(--fill);border:1.5px dashed var(--line);border-radius:6px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:.75rem;text-align:center;padding:8px}
+.box{border:1.5px solid var(--line);border-radius:6px;padding:10px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.kpi{border:1.5px solid var(--line);border-radius:6px;padding:6px 8px}
+.kpi small{display:block;font-size:.68rem;color:var(--muted)}
+.kpi strong{font-family:var(--f-display);font-variant-numeric:tabular-nums}
+.lines{display:flex;flex-direction:column;gap:5px}
+.lines i{display:block;height:7px;border-radius:3px;background:var(--fill2)}
+.dl{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;font-size:.75rem}
+.dl dt{color:var(--muted)} .dl dd{margin:0}
+
+.tbl-wrap{overflow-x:auto}
+table.wf{width:100%;border-collapse:collapse;font-size:.74rem;font-variant-numeric:tabular-nums}
+table.wf th{text-align:left;border-bottom:2px solid var(--ink);padding:4px 6px;white-space:nowrap}
+table.wf td{border-bottom:1px solid var(--line);padding:4px 6px;color:var(--muted);white-space:nowrap}
+.bar-fit{display:inline-block;height:8px;width:60px;border:1px solid var(--line);border-radius:3px;background:linear-gradient(90deg,var(--fill2) var(--v),transparent var(--v));vertical-align:middle;margin-right:4px}
+
+/* anotaciones de navegación (boli azul) */
+.go{font-family:var(--f-hand);color:var(--pen);font-size:.9rem;font-weight:700;white-space:nowrap}
+.go::before{content:"→ "}
+.callout{font-family:var(--f-hand);color:var(--pen);font-size:.92rem;border-left:2px solid var(--pen);padding-left:8px;line-height:1.3}
+.links{font-size:.8rem;color:var(--muted);display:flex;flex-direction:column;gap:2px}
+.links b{color:var(--ink);font-weight:600}
+
+.overlay{position:absolute;inset:0;background:color-mix(in srgb,var(--ink) 35%,transparent);display:flex;align-items:center;justify-content:center;padding:16px}
+.modal{background:var(--paper);border:2px solid var(--ink);border-radius:8px;padding:16px;max-width:300px;display:flex;flex-direction:column;gap:10px}
+.gauge{width:96px;height:96px;border-radius:50%;border:10px solid var(--fill2);border-top-color:var(--ink);border-right-color:var(--ink);border-bottom-color:var(--ink);display:flex;align-items:center;justify-content:center;font-family:var(--f-display);font-weight:700;font-size:1.2rem;flex:none}
+.banner{border:1.5px dashed var(--lock);color:var(--lock);border-radius:5px;padding:5px 8px;font-size:.75rem}
+.planned{opacity:.75;border-style:dashed}
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <span class="eyebrow">Proyecto DAW · Diseño de interfaz · Baja resolución</span>
+    <h1>Wireframes de ScoutFit</h1>
+    <p class="lead">Las 15 pantallas de la aplicación de scouting y compatibilidad de fichajes, con sus títulos, campos y botones principales, y la navegación prevista entre ellas. Los datos de ejemplo (CD Lorem, Ipsum Dolor…) son ficticios.</p>
+    <div class="legend">
+      <span><span class="go">S05</span> lleva a esa pantalla</span>
+      <span><span class="lock">Requiere sesión</span> solo usuarios logueados</span>
+      <span>Trazo discontinuo: función prevista (hoja de ruta)</span>
+    </div>
+  </header>
+
+  <section class="block">
+    <h2>Mapa de navegación</h2>
+    <div class="map">
+<pre class="mermaid">
+%%{init: {"theme":"neutral","flowchart":{"curve":"basis","nodeSpacing":34,"rankSpacing":52}}}%%
+flowchart TD
+  MENU{{"Menú global · presente en todas las pantallas"}}
+  S01["S01 · Inicio"]
+  S02["S02 · Iniciar sesión"]
+  S03["S03 · Registro de usuario"]
+  S04["S04 · Equipos"]
+  S05["S05 · Ficha de equipo"]
+  S06["S06 · Editar equipo"]
+  S07["S07 · Confirmar borrado"]
+  S08["S08 · Jugadores"]
+  S09["S09 · Ficha de jugador"]
+  S10["S10 · Añadir jugador"]
+  S11["S11 · Editar jugador"]
+  S12["S12 · Motor de compatibilidad"]
+  S13["S13 · Mejores fichajes"]
+  S14["S14 · Importar plantilla"]
+  S15["S15 · Importar equipos"]
+
+  MENU --> S01 & S04 & S08 & S12 & S13 & S02
+  S01 -->|"Accesos rápidos"| S04 & S08 & S12
+  S02 -->|"¿No tienes cuenta?"| S03
+  S03 -.->|"Usuario creado"| S02
+  S02 -.->|"Login correcto"| S01
+  S04 -->|"Clic en equipo"| S05
+  S04 -->|"Importar equipos"| S15
+  S15 -.->|"Importación hecha"| S04
+  S05 -->|"Editar"| S06
+  S06 -.->|"Guardar cambios"| S05
+  S05 -->|"Borrar"| S07
+  S07 -.->|"Confirmar"| S04
+  S05 -->|"Importar plantilla"| S14
+  S14 -.->|"Ver plantilla"| S05
+  S05 -->|"Ver mejores fichajes"| S13
+  S05 -->|"Clic en jugador"| S09
+  S08 -->|"Clic en jugador"| S09
+  S08 -->|"Añadir jugador"| S10
+  S10 -.->|"Guardar jugador"| S09
+  S09 -->|"Editar"| S11
+  S11 -.->|"Guardar cambios"| S09
+  S09 -->|"Calcular encaje"| S12
+  S12 -->|"Ver ficha"| S09
+  S13 -->|"Clic en jugador"| S09
+
+  classDef priv stroke-dasharray:5 4,stroke-width:2px;
+  class S06,S07,S10,S11,S14,S15 priv;
+</pre>
+    </div>
+    <p class="note">Flecha continua = clic del usuario · flecha discontinua = redirección automática tras guardar · caja discontinua = requiere sesión. "Salir" (logout) cierra la sesión y vuelve a S01.</p>
+  </section>
+
+  <!-- ===================== ACCESO ===================== -->
+  <section class="group">
+    <h2>Acceso</h2>
+    <div class="grid">
+
+      <article class="screen">
+        <div class="screen-head"><span class="sid">S01</span><h3>Inicio</h3><span class="file">index.php</span></div>
+        <div class="frame">
+          <div class="bar"><i></i><i></i><i></i><span class="url">localhost/scouting/</span></div>
+          <div class="nav"><b>ScoutFit</b><span>Equipos</span><span>Jugadores</span><span>Compatibilidad</span><span>Mejores fichajes</span><span>Entrar</span></div>
+          <div class="body">
+            <div class="callout">Este menú aparece igual en todas las pantallas. Con sesión iniciada, "Entrar" pasa a "Salir (email)".</div>
+            <div class="wf-h1">ScoutFit</div>
+            <div class="muted">Calcula en % si un jugador encaja en tu club antes de ficharlo, y explica por qué.</div>
+            <div class="img" style="height:90px"></div>
+            <div class="cols">
+              <div class="box"><strong>Equipos</strong><div class="lines"><i></i><i style="width:70%"></i></div><span class="go">S04</span></div>
+              <div class="box"><strong>Jugadores</strong><div class="lines"><i></i><i style="width:70%"></i></div><span class="go">S08</span></div>
+              <div class="box"><strong>Compatibilidad</strong><div class="lines"><i></i><i style="width:70%"></i></div><span class="go">S12</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="links"><span><b>Llega desde:</b> menú (logo), S02 tras iniciar sesión, logout</span><span><b>Sale a:</b> S04, S08, S12 y todo el menú</span></div>
+      </article>
+
+      <article class="screen">
+        <div class="screen-head"><span class="sid">S02</span><h3>Iniciar sesión</h3><span class="file">login.php</span></div>
+        <div class="frame">
+          <div class="bar"><i></i><i></i><i></i><span class="url">localhost/scouting/login.php</span></div>
+          <div class="nav"><b>ScoutFit</b><span>Equipos</span><span>Jugadores</span><span>Compatibilidad</span><span>Mejores fichajes</span><span class="on">Entrar</span></div>
+          <div class="body" style="align-items:center">
+            <div class="box" style="width:min(100%,280px)">
+              <div class="wf-h1">Iniciar sesión</div>
+              <div class="banner">Email o contraseña incorrectos (solo si falla)</div>
+              <div class="field"><label>Email</label><div class="input">usuario@club.es</div></div>
+              <div class="field"><label>Contraseña</label><div class="input">••••••••</div></div>
+              <div class="row sp"><span class="btn">Entrar</span><span class="go">S01</span></div>
+              <div class="row"><span class="link">¿No tienes cuenta? Crear usuario</span><span class="go">S03</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="links"><span><b>Llega desde:</b> menú "Entrar", S03, cualquier acción que requiere sesión</span><span><b>Sale a:</b> S01 (login correcto), S03</span></div>
+      </article>
+
+      <article class="screen">
+        <div class="screen-head"><span class="sid">S03</span><h3>Registro de usuario</h3><span class="file">registro.php</span></div>
+        <div class="frame">
+          <div class="bar"><i></i><i></i><i></i><span class="url">localhost/scouting/registro.php</span></div>
+          <div class="nav"><b>ScoutFit</b><span>Equipos</span><span>Jugadores</span><span>Compatibilidad</span><span>Mejores fichajes</span><span>Entrar</span></div>
+          <div class="body" style="align-items:center">
+            <div class="box" style="width:min(100%,280px)">
+              <div class="wf-h1">Registro de usuario</div>
+              <div class="field"><label>Email</label><div class="input">usuario@club.es</div></div>
+              <div class="field"><label>Contraseña</label><div class="input">••••••••</div></div>
+              <div class="muted" style="font-size:.72rem">La contraseña se guarda cifrada.</div>
+              <div class="row sp"><span class="btn">Crear usuario</span><span class="go">S02</span></div>
+              <div class="row"><span class="link">Ya tengo cuenta</span><span class="go">S02</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="links"><span><b>Llega desde:</b> S02</span><span><b>Sale a:</b> S02 (usuario creado)</span></div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ===================== EQUIPOS ===================== -->
+  <section class="group">
+    <h2>Equipos</h2>
+    <div class="grid">
+
+      <article class="screen">
+        <div class="screen-head"><span class="sid">S04</span><h3>Listado de equipos</h3><span class="file">equipos.php</span></div>
+        <div class="frame">
+          <div class="bar"><i></i><i></i><i></i><span class="url">localhost/scouting/equipos.php</span></div>
+          <div class="nav"><b>ScoutFit</b><span class="on">Equipos</span><span>Jugadores</span><span>Compatibilidad</span><span>Mejores fichajes</span><span>Entrar</span></div>
+          <div class="body">
+            <div class="row sp"><div class="wf-h1">Equipos</div><span class="row"><span class="btn ghost">Importar equipos</span><span class="lock">Requiere sesión</span><span class="go">S15</span></span></div>
+            <div class="row">
+              <div class="input" style="flex:1;min-width:140px">Buscar equipo…</div>
+              <div class="input sel" style="width:150px">Todas las divisiones</div>
+              <span class="btn">Buscar</span>
+            </div>
+            <div class="tbl-wrap"><table class="wf">
+              <tr><th></th><th>Equipo ↕</th><th>Ciudad ↕</th><th>División ↕</th><th>Presupuesto ↕</th></tr>
+              <tr><td><span class="img" style="display:inline-block;width:16px;height:16px"></span></td><td>CD Lorem</td><td>Ipsum</td><td>Segunda</td><td>4.500.000 €</td></tr>
+              <tr><td><span class="img" style="display:inline-block;width:16px;height:16px"></span></td><td>UD Dolor</td><td>Amet</td><td>Primera RFEF</td><td>1.200.000 €</td></tr>
+              <tr><td><span class="img" style="display:inline-block;width:16px;height:16px"></span></td><td>Real Sit</td><td>Consectetur</td><td>Primera</td><td>38.000.000 €</td></tr>
+            </table></div>
+            <div class="callout">Clic en cualquier fila → <b>S05</b> Ficha de equipo. Las columnas se ordenan al pulsar la cabecera.</div>
+          </div>
+        </div>
+        <div class="links"><span><b>Llega desde:</b> menú, S01, S07, S15</span><span><b>Sale a:</b> S05, S15</span></div>
+      </article>
+
+      <article class="screen">
+        <div class="screen-head"><span class="sid">S05</span><h3>Ficha de equipo</h3><span class="file">equipo.php?id=…</span></div>
+        <div class="frame">
+          <div class="bar"><i></i><i></i><i></i><span class="url">localhost/scouting/equipo.php?id=7</span></div>
+          <div class="nav"><b>ScoutFit</b><span class="on">Equipos</span><span>Jugadores</span><span>Compatibilidad</span><span>Mejores fichajes</span><span>Salir</span></div>
+          <div class="body">
+            <span class="link muted">← Volver a equipos <span class="go">S04</span></span>
+            <div class="row" style="gap:12px">
+              <div class="img" style="width:56px;height:56px;border-radius:50%"></div>
+              <div><div class="wf-h1">CD Lorem</div><div class="muted">Ipsum · Segunda División</div></div>
+            </div>
+            <div class="row">
+              <span class="btn">Editar</span><span class="go">S06</span>
+              <span class="btn">Borrar</span><span class="go">S07</span>
+              <span class="btn ghost">Importar plantilla</span><span class="go">S14</span>
+              <span class="lock">Requiere sesión</span>
+            </div>
+            <div class="row"><span class="btn ghost">Ver mejores fichajes para este club</span><span class="go">S13</span></div>
+            <div class="cols3">
+              <div class="kpi"><small>Jugadores</small><strong>25</strong></div>
+              <div class="kpi"><small>Valor plantilla</small><strong>18,4 M€</strong></div>
+              <div class="kpi"><small>Edad media</small><strong>26,8</strong></div>
+              <div class="kpi"><small>Presupuesto</small><strong>4,5 M€</strong></div>
+            </div>
+            <div class="box">
+              <div class="wf-h2">Perfil del club</div>
+              <dl class="dl"><dt>Estilo de juego</dt><dd>Posesión</dd><dt>Objetivo</dt><dd>Ascender</dd><dt>Política de edad</dt><dd>Cantera</dd><dt>Busca reforzar</dt><dd>Centrocampista</dd><dt>Carácter</dt><dd>Familiar</dd><dt>Valores</dt><dd>Lorem ipsum dolor sit amet</dd></dl>
+            </div>
+            <div class="wf-h2">Plantilla</div>
+            <div class="tbl-wrap"><table class="wf">
+              <tr><th>Nº</th><th>Jugador</th><th>Posición</th><th>Edad</th><th>Valor</th></tr>
+              <tr><td>1</td><td>Lorem Ipsum</td><td>Portero</td><td>29</td><td>600.000 €</td></tr>
+              <tr><td>8</td><td>Dolor Amet</td><td>Centrocampista</td><td>24</td><td>1.100.000 €</td></tr>
+            </table></div>
+            <div class="callout">Clic en un jugador → <b>S09</b> Ficha de jugador</div>
+            <div class="wf-h2">Análisis por posición</div>
+            <div class="cols">
+              <div class="tbl-wrap"><table class="wf">
+                <tr><th>Posición</th><th>Nº</th><th>Edad media</th><th>Valor medio</th></tr>
+                <tr><td>Defensa</td><td>8</td><td>27,1</td><td>650.000 €</td></tr>
+                <tr><td>Delantero</td><td>5</td><td>25,4</td><td>900.000 €</td></tr>
+              </table></div>
+              <div class="chart" style="min-height:90px">Gráfico de distribución por posiciones (Chart.js)</div>
+            </div>
+          </div>
+        </div>
+        <div class="links"><span><b>Llega desde:</b> S04, S06, S12, S14</span><span><b>Sale a:</b> S04, S06, S07, S09, S13, S14</span></div>
+      </article>
+
+      <article class="screen">
+        <div class="screen-head"><span class="sid">S06</span><h3>Editar equipo</h3><span class="file">equipo_editar.php?id=…</span><span class="lock">Requiere sesión</span></div>
+        <div class="frame">
+          <div class="bar"><i></i><i></i><i></i><span class="url">localhost/scouting/equipo_editar.php?id=7</span></div>
+          <div class="nav"><b>ScoutFit</b><span class="on">Equipos</span><span>Jugadores</span><span>Compatibilidad</span><span>Mejores fichajes</span><span>Salir</span></div>
+          <div class="body">
+            <div class="wf-h1">Editar: CD Lorem</div>
+            <div class="fsec">Datos del club</div>
+            <div class="cols">
+              <div class="field"><label>Nombre</label><div class="input">CD Lorem</div></div>
+              <div class="field"><label>Ciudad</label><div class="input">Ipsum</div></div>
+              <div class="field"><label>División</label><div class="input sel">Segunda</div></div>
+              <div class="field"><label>Presupuesto (€)</label><div class="input">4500000</div></div>
+            </div>
+            <div class="fsec">Perfil para el motor de compatibilidad</div>
+            <div class="cols">
+              <div class="field"><label>Estilo de juego</label><div class="input sel">Posesión</div></div>
+              <div class="field"><label>Objetivo</label><div class="input sel">Ascender</div></div>
+              <div class="field"><label>Política de edad</label><div class="input sel">Cantera</div></div>
+              <div class="field"><label>Posición que busca reforzar</label><div class="input sel">Centrocampista</div></div>
+              <div class="field"><label>Carácter</label><div class="input sel">Familiar</div></div>
+            </div>
+            <div class="field"><label>Valores</label><div class="input area">Lorem ipsum dolor sit amet…</div></div>
+            <div class="row"><span class="btn">Guardar cambios</span><span class="go">S05</span><span class="link">Cancelar</span><span class="go">S05</span></div>
+          </div>
+        </div>
+        <div class="links"><span><b>Llega desde:</b> S05</span><span><b>Sale a:</b> S05 (guardar o cancelar)</span></div>
+      </article>
+
+      <article class="screen">
+        <div class="screen-head"><span class="sid">S07</span><h3>Confirmar borrado de equipo</h3><span class="file">borrar_equipo.php?id=…</span><span class="lock">Requiere sesión</span></div>
+        <div class="frame">
+          <div class="bar"><i></i><i></i><i></i><span class="url">localhost/scouting/equipo.php?id=7</span></div>
+          <div class="nav"><b>ScoutFit</b><span class="on">Equipos</span><span>Jugadores</span><span>Compatibilidad</span><span>Mejores fichajes</span><span>Salir</span></div>
+          <div class="body" style="min-height:230px">
+            <div class="wf-h1">CD Lorem</div>
+            <div class="lines"><i></i><i style="width:80%"></i><i style="width:60%"></i><i></i><i style="width:70%"></i></div>
+            <div class="overlay">
+              <div class="modal">
+                <div class="wf-h2">¿Borrar este equipo?</div>
+                <div class="muted">Se borrará <b>CD Lorem</b> y sus jugadores quedarán como agentes libres. Esta acción no se puede deshacer.</div>
+                <div class="row sp"><span class="row"><span class="link">Cancelar</span><span class="go">S05</span></span><span class="row"><span class="btn">Borrar equipo</span><span class="go">S04</span></span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="links"><span><b>Llega desde:</b> S05 (botón Borrar)</span><span><b>Sale a:</b> S04 (borrado) o S05 (cancelar)</span></div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ===================== JUGADORES ===================== -->
+  <section class="group">
+    <h2>Jugadores</h2>
+    <div class="grid">
+
+      <article class="screen">
+        <div class="screen-head"><span class="sid">S08</span><h3>Listado de jugadores</h3><span class="file">jugadores.php</span></div>
+        <div class="frame">
+          <div class="bar"><i></i><i></i><i></i><span class="url">localhost/scouting/jugadores.php</span></div>
+          <div class="nav"><b>ScoutFit</b><span>Equipos</span><span class="on">Jugadores</span><span>Compatibilidad</span><span>Mejores fichajes</span><span>Entrar</span></div>
+          <div class="body">
+            <div class="row sp"><div class="wf-h1">Jugadores</div><span class="row"><span class="btn">+ Añadir jugador</span><span class="lock">Requiere sesión</span><span class="go">S10</span></span></div>
+            <div class="row"><div class="input" style="flex:1;min-width:160px">Buscar por nombre…</div><span class="btn">Buscar</span></div>
+            <div class="tbl-wrap"><table class="wf">
+              <tr><th>Nombre ↕</th><th>Posición ↕</th><th>Edad ↕</th><th>Equipo ↕</th><th>Valor de mercado ↕</th></tr>
+              <tr><td>Lorem Ipsum</td><td>Delantero</td><td>23</td><td>CD Lorem</td><td>1.500.000 €</td></tr>
+              <tr><td>Dolor Amet</td><td>Defensa</td><td>31</td><td>UD Dolor</td><td>300.000 €</td></tr>
+              <tr><td>Sit Consectetur</td><td>Centrocampista</td><td>19</td><td>Agente libre</td><td>150.000 €</td></tr>
+            </table></div>
+            <div class="callout">Clic en un jugador → <b>S09</b> Ficha de jugador</div>
+          </div>
+        </div>
+        <div class="links"><span><b>Llega desde:</b> menú, S01, S09 (volver), S11 (eliminar)</span><span><b>Sale a:</b> S09, S10</span></div>
+      </article>
+
+      <article class="screen">
+        <div class="screen-head"><span class="sid">S09</span><h3>Ficha de jugador</h3><span class="file">jugador.php?id=…</span></div>
+        <div class="frame">
+          <div class="bar"><i></i><i></i><i></i><span class="url">localhost/scouting/jugador.php?id=42</span></div>
+          <div class="nav"><b>ScoutFit</b><span>Equipos</span><span class="on">Jugadores</span><span>Compatibilidad</span><span>Mejores fichajes</span><span>Salir</span></div>
+          <div class="body">
+            <span class="link muted">← Volver a jugadores <span class="go">S08</span></span>
+            <div class="row" style="gap:12px;align-items:flex-start">
+              <div class="img" style="width:72px;height:88px;border-radius:6px"></div>
+              <div style="flex:1;min-width:160px">
+                <div class="wf-h1">Lorem Ipsum</div>
+                <div class="muted">Delantero · Delantero de presión · CD Lorem <span class="go">S05</span></div>
+                <div class="row" style="margin-top:6px"><span class="btn">Editar</span><span class="lock">Requiere sesión</span><span class="go">S11</span></div>
+                <div class="row" style="margin-top:6px"><span class="btn ghost">Calcular encaje con un club</span><span class="go">S12</span></div>
+              </div>
+            </div>
+            <div class="cols">
+              <div class="box">
+                <div class="wf-h2">Datos</div>
+                <dl class="dl"><dt>Edad</dt><dd>23 (12/03/2003)</dd><dt>Nacionalidad</dt><dd>España</dd><dt>Altura</dt><dd>182 cm</dd><dt>Pie bueno</dt><dd>Derecho</dd><dt>Pos. secundarias</dt><dd>Extremo, Segundo punta</dd><dt>Estilo de juego</dt><dd>Presión alta</dd><dt>Valor de mercado</dt><dd>1.500.000 €</dd><dt>Salario</dt><dd>180.000 €</dd><dt>Fin de contrato</dt><dd>30/06/2027</dd></dl>
+              </div>
+              <div class="chart" style="min-height:150px">Radar de personalidad<br>Liderazgo · Disciplina · Compromiso (0-10)</div>
+            </div>
+            <div class="wf-h2">Trayectoria</div>
+            <div class="tbl-wrap"><table class="wf">
+              <tr><th>Temporada</th><th>Club</th><th>Partidos</th><th>Goles</th><th>Asist.</th><th>Nota</th></tr>
+              <tr><td>2025/26</td><td>CD Lorem</td><td>34</td><td>12</td><td>5</td><td>7,2</td></tr>
+              <tr><td>2024/25</td><td>UD Dolor</td><td>28</td><td>7</td><td>3</td><td>6,8</td></tr>
+            </table></div>
+            <div class="box planned">
+              <div class="row sp"><div class="wf-h2">Jugadores similares</div><span class="muted" style="font-size:.7rem">Prevista · Fase 3</span></div>
+              <div class="cols3">
+                <div class="row"><div class="img" style="width:28px;height:28px;border-radius:50%"></div><span class="muted">Dolor A.</span></div>
+                <div class="row"><div class="img" style="width:28px;height:28px;border-radius:50%"></div><span class="muted">Sit C.</span></div>
+                <div class="row"><div class="img" style="width:28px;height:28px;border-radius:50%"></div><span class="muted">Amet E.</span></div>
+              </div>
+              <span class="go">S09 de cada jugador similar</span>
+            </div>
+          </div>
+        </div>
+        <div class="links"><span><b>Llega desde:</b> S05, S08, S10, S11, S12, S13</span><span><b>Sale a:</b> S05, S08, S11, S12</span></div>
+      </article>
+
+      <article class="screen">
+        <div class="screen-head"><span class="sid">S10</span><h3>Añadir jugador</h3><span class="file">jugador_nuevo.php</span><span class="lock">Requiere sesión</span></div>
+        <div class="frame">
+          <div class="bar"><i></i><i></i><i></i><span class="url">localhost/scouting/jugador_nuevo.php</span></div>
+          <div class="nav"><b>ScoutFit</b><span>Equipos</span><span class="on">Jugadores</span><span>Compatibilidad</span><span>Mejores fichajes</span><span>Salir</span></div>
+          <div class="body">
+            <div class="wf-h1">Añadir jugador</div>
+            <div class="fsec">Datos personales</div>
+            <div class="cols">
+              <div class="field"><label>Nombre</label><div class="input">Nombre y apellidos</div></div>
+              <div class="field"><label>Fecha de nacimiento</label><div class="input">dd/mm/aaaa</div></div>
+              <div class="field"><label>Nacionalidad</label><div class="input">España</div></div>
+              <div class="field"><label>Altura (cm)</label><div class="input">180</div></div>
+              <div class="field"><label>Pie bueno</label><div class="input sel">Derecho / Izquierdo</div></div>
+            </div>
+            <div class="fsec">Perfil deportivo</div>
+            <div class="cols">
+              <div class="field"><label>Posición</label><div class="input sel">Portero · Defensa · Centrocampista · Delantero</div></div>
+              <div class="field"><label>Rol</label><div class="input sel">-- Sin rol -- (ej. Box-to-box)</div></div>
+              <div class="field"><label>Estilo de juego</label><div class="input sel">Posesión · Contraataque · Directo · Presión alta</div></div>
+              <div class="field"><label>Equipo</label><div class="input sel">Agente libre</div></div>
+            </div>
+            <div class="field"><label>Posiciones secundarias</label><div class="checks"><span>Portero</span><span>Defensa</span><span>Centrocampista</span><span>Delantero</span></div></div>
+            <div class="fsec">Contrato</div>
+            <div class="cols">
+              <div class="field"><label>Valor de mercado (€)</label><div class="input">0</div></div>
+              <div class="field"><label>Salario (€)</label><div class="input">0</div></div>
+              <div class="field"><label>Fin de contrato</label><div class="input">dd/mm/aaaa</div></div>
+            </div>
+            <div class="fsec">Valoración del club (0-10)</div>
+            <div class="cols">
+              <div class="field"><label>Liderazgo (0-10)</label><div class="slider" style="--v:70%"></div></div>
+              <div class="field"><label>Disciplina (0-10)</label><div class="slider" style="--v:50%"></div></div>
+              <div class="field"><label>Compromiso (0-10)</label><div class="slider" style="--v:80%"></div></div>
+            </div>
+            <div class="row"><span class="btn">Guardar jugador</span><span class="go">S09 (ficha nueva)</span><span class="link">Cancelar</span><span class="go">S08</span></div>
+          </div>
+        </div>
+        <div class="links"><span><b>Llega desde:</b> S08</span><span><b>Sale a:</b> S09 (guardar), S08 (cancelar)</span></div>
+      </article>
+
+      <article class="screen">
+        <div class="screen-head"><span class="sid">S11</span><h3>Editar jugador</h3><span class="file">jugador_editar.php?id=…</span><span class="lock">Requiere sesión</span></div>
+        <div class="frame">
+          <div class="bar"><i></i><i></i><i></i><span class="url">localhost/scouting/jugador_editar.php?id=42</span></div>
+          <div class="nav"><b>ScoutFit</b><span>Equipos</span><span class="on">Jugadores</span><span>Compatibilidad</span><span>Mejores fichajes</span><span>Salir</span></div>
+          <div class="body">
+            <div class="wf-h1">Editar: Lorem Ipsum</div>
+            <div class="callout">Mismo formulario que S10, con los datos actuales del jugador ya rellenos.</div>
+            <div class="cols">
+              <div class="field"><label>Nombre</label><div class="input">Lorem Ipsum</div></div>
+              <div class="field"><label>Posición</label><div class="input sel">Delantero</div></div>
+              <div class="field"><label>Rol</label><div class="input sel">Delantero de presión</div></div>
+              <div class="field"><label>Equipo</label><div class="input sel">CD Lorem</div></div>
+              <div class="field"><label>Valor de mercado (€)</label><div class="input">1500000</div></div>
+              <div class="field"><label>Salario (€)</label><div class="input">180000</div></div>
+            </div>
+            <div class="lines"><i></i><i style="width:85%"></i><i style="width:65%"></i></div>
+            <div class="row sp">
+              <span class="row"><span class="btn">Guardar cambios</span><span class="go">S09</span><span class="link">Cancelar</span><span class="go">S09</span></span>
+              <span class="row"><span class="btn ghost">Eliminar jugador</span><span class="go">S08</span></span>
+            </div>
+          </div>
+        </div>
+        <div class="links"><span><b>Llega desde:</b> S09</span><span><b>Sale a:</b> S09 (guardar o cancelar), S08 (eliminar)</span></div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ===================== ANÁLISIS ===================== -->
+  <section class="group">
+    <h2>Análisis de fichajes</h2>
+    <div class="grid">
+
+      <article class="screen">
+        <div class="screen-head"><span class="sid">S12</span><h3>Motor de compatibilidad</h3><span class="file">compatibilidad.php</span></div>
+        <div class="frame">
+          <div class="bar"><i></i><i></i><i></i><span class="url">localhost/scouting/compatibilidad.php</span></div>
+          <div class="nav"><b>ScoutFit</b><span>Equipos</span><span>Jugadores</span><span class="on">Compatibilidad</span><span>Mejores fichajes</span><span>Entrar</span></div>
+          <div class="body">
+            <div class="wf-h1">Motor de compatibilidad</div>
+            <div class="row">
+              <div class="field" style="flex:1;min-width:140px"><label>Jugador</label><div class="input sel">-- Elige jugador --</div></div>
+              <div class="field" style="flex:1;min-width:140px"><label>Club</label><div class="input sel">-- Elige club --</div></div>
+              <span class="btn" style="align-self:flex-end">Calcular encaje</span>
+            </div>
+            <div class="callout">Al pulsar "Calcular encaje" aparece el resultado en la misma pantalla:</div>
+            <div class="box">
+              <div class="wf-h2">Lorem Ipsum → CD Lorem</div>
+              <div class="row" style="gap:14px;align-items:center">
+                <div class="gauge">78 %</div>
+                <div style="flex:1;min-width:150px;display:flex;flex-direction:column;gap:6px">
+                  <strong>Fit Score · Encaje alto</strong>
+                  <div class="muted">Veredicto: lorem ipsum dolor sit amet, encaja por estilo y edad; el salario está al límite del presupuesto.</div>
+                </div>
+              </div>
+              <div class="banner">Veto económico: se muestra solo si el coste supera el presupuesto del club</div>
+              <div class="tbl-wrap"><table class="wf">
+                <tr><th>Dimensión</th><th>Peso</th><th>Nota</th></tr>
+                <tr><td>Encaje deportivo</td><td>30 %</td><td><span class="bar-fit" style="--v:85%"></span>85</td></tr>
+                <tr><td>Encaje económico</td><td>20 %</td><td><span class="bar-fit" style="--v:60%"></span>60</td></tr>
+                <tr><td>Proyecto y edad</td><td>20 %</td><td><span class="bar-fit" style="--v:90%"></span>90</td></tr>
+                <tr><td>Valores y cultura</td><td>15 %</td><td><span class="bar-fit" style="--v:75%"></span>75</td></tr>
+                <tr><td>Nivel</td><td>15 %</td><td><span class="bar-fit" style="--v:70%"></span>70</td></tr>
+              </table></div>
+              <div class="row"><span class="link">Ver ficha del jugador</span><span class="go">S09</span><span class="link">Ver ficha del club</span><span class="go">S05</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="links"><span><b>Llega desde:</b> menú, S01, S09</span><span><b>Sale a:</b> S09, S05</span></div>
+      </article>
+
+      <article class="screen">
+        <div class="screen-head"><span class="sid">S13</span><h3>Mejores fichajes para un club</h3><span class="file">top.php</span></div>
+        <div class="frame">
+          <div class="bar"><i></i><i></i><i></i><span class="url">localhost/scouting/top.php?equipo=7</span></div>
+          <div class="nav"><b>ScoutFit</b><span>Equipos</span><span>Jugadores</span><span>Compatibilidad</span><span class="on">Mejores fichajes</span><span>Entrar</span></div>
+          <div class="body">
+            <div class="wf-h1">Mejores fichajes para un club</div>
+            <div class="row"><div class="input sel" style="flex:1;min-width:160px">-- Elige club --</div><span class="btn">Buscar fichajes</span></div>
+            <div class="wf-h2">Jugadores que mejor encajan en CD Lorem</div>
+            <div class="tbl-wrap"><table class="wf">
+              <tr><th>#</th><th>Jugador</th><th>Pos.</th><th>Club actual</th><th>Valor</th><th>Fit</th></tr>
+              <tr><td>1</td><td>Lorem Ipsum</td><td>DEL</td><td>UD Dolor</td><td>1,5 M€</td><td><span class="bar-fit" style="--v:91%"></span>91 %</td></tr>
+              <tr><td>2</td><td>Sit Amet</td><td>MED</td><td>Agente libre</td><td>0,4 M€</td><td><span class="bar-fit" style="--v:86%"></span>86 %</td></tr>
+              <tr><td>3</td><td>Dolor Elit</td><td>DEF</td><td>Real Sit</td><td>0,9 M€</td><td><span class="bar-fit" style="--v:80%"></span>80 %</td></tr>
+            </table></div>
+            <div class="callout">Clic en un jugador del ranking → <b>S09</b> Ficha de jugador</div>
+          </div>
+        </div>
+        <div class="links"><span><b>Llega desde:</b> menú, S05 ("Ver mejores fichajes")</span><span><b>Sale a:</b> S09</span></div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ===================== IMPORTACIÓN ===================== -->
+  <section class="group">
+    <h2>Importación de datos reales (API-Football)</h2>
+    <div class="grid">
+
+      <article class="screen">
+        <div class="screen-head"><span class="sid">S14</span><h3>Importar plantilla</h3><span class="file">importar.php</span><span class="lock">Requiere sesión</span></div>
+        <div class="frame">
+          <div class="bar"><i></i><i></i><i></i><span class="url">localhost/scouting/importar.php</span></div>
+          <div class="nav"><b>ScoutFit</b><span>Equipos</span><span>Jugadores</span><span>Compatibilidad</span><span>Mejores fichajes</span><span>Salir</span></div>
+          <div class="body">
+            <div class="wf-h1">Importar plantilla desde API-Football</div>
+            <div class="field"><label>ID del equipo en la API (ej. 531 = Athletic)</label><div class="input">531</div></div>
+            <div class="field"><label>Asignar a tu club</label><div class="input sel">CD Lorem</div></div>
+            <div class="row"><span class="btn">Importar</span></div>
+            <div class="box">
+              <strong>Resultado</strong>
+              <div class="muted">Importados 25 jugadores · 3 ya existían y se han actualizado.</div>
+              <div class="lines"><i></i><i style="width:75%"></i></div>
+              <div class="row"><span class="link">Ver plantilla del club</span><span class="go">S05</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="links"><span><b>Llega desde:</b> S05 ("Importar plantilla")</span><span><b>Sale a:</b> S05</span></div>
+      </article>
+
+      <article class="screen">
+        <div class="screen-head"><span class="sid">S15</span><h3>Importar equipos de una liga</h3><span class="file">importar_equipos.php</span><span class="lock">Requiere sesión</span></div>
+        <div class="frame">
+          <div class="bar"><i></i><i></i><i></i><span class="url">localhost/scouting/importar_equipos.php</span></div>
+          <div class="nav"><b>ScoutFit</b><span class="on">Equipos</span><span>Jugadores</span><span>Compatibilidad</span><span>Mejores fichajes</span><span>Salir</span></div>
+          <div class="body">
+            <div class="wf-h1">Importar equipos de una liga</div>
+            <div class="field"><label>Liga</label><div class="input sel">Segunda División</div></div>
+            <div class="row"><span class="btn">Importar equipos</span></div>
+            <div class="box">
+              <strong>Resultado</strong>
+              <div class="muted">22 equipos importados:</div>
+              <div class="lines"><i></i><i style="width:85%"></i><i style="width:70%"></i></div>
+              <div class="row"><span class="link">Ver listado de equipos</span><span class="go">S04</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="links"><span><b>Llega desde:</b> S04 ("Importar equipos")</span><span><b>Sale a:</b> S04</span></div>
+      </article>
+
+    </div>
+  </section>
+</div>
