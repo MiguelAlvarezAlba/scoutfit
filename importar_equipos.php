@@ -9,7 +9,7 @@ require "includes/api_config.php";
     $ligas = [
     140 => ["LaLiga (Primera)", "Primera"],
     141 => ["LaLiga 2 (Segunda)", "Segunda"],
-    435 => ["Primera RFEF", "Primera RFEF"],   // <- pon aquí el id real que veas
+    435 => ["Primera RFEF", "Primera RFEF"],  
 ];
 
 
@@ -24,7 +24,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
     curl_setopt($ch, CURLOPT_HTTPHEADER, ["x-apisports-key: " . API_FOOTBALL_KEY]);
     $datos = json_decode(curl_exec($ch), true);
-    curl_close($ch);
+   
 
     $equiposApi = $datos["response"] ?? [];
 
