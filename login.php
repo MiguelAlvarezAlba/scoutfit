@@ -63,9 +63,20 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             <label>Contraseña</label>
             <input type="password" name="password" required>
         </div>
+        <label style="font-weight: normal">
+            <input type="checkbox" onclick="verClave(this)"> Mostrar contraseña
+        </label>
         <button type="submit">Entrar</button>
     </form>
 
     <p>¿No tienes cuenta? Pídesela al administrador de tu club.</p>
+
+    <script>
+        // Cambia el campo de contraseña entre oculto (password) y visible (text)
+        function verClave(casilla) {
+            const campo = document.querySelector('input[name="password"]');
+            campo.type = casilla.checked ? "text" : "password";
+        }
+    </script>
 </body>
 </html>

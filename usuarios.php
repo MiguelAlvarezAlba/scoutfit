@@ -106,6 +106,9 @@ $usuarios = $stmt->get_result();
             <label>Contraseña</label>
             <input type="password" name="password" required minlength="8">
         </div>
+        <label style="font-weight: normal">
+            <input type="checkbox" onclick="verClave(this)"> Mostrar contraseña
+        </label>
         <div class="campo">
             <label>Rol</label>
             <select name="rol">
@@ -115,5 +118,13 @@ $usuarios = $stmt->get_result();
         </div>
         <button type="submit">Crear usuario</button>
     </form>
+
+    <script>
+        // Cambia el campo de contraseña entre oculto (password) y visible (text)
+        function verClave(casilla) {
+            const campo = document.querySelector('input[name="password"]');
+            campo.type = casilla.checked ? "text" : "password";
+        }
+    </script>
 </body>
 </html>
