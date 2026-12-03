@@ -1,83 +1,84 @@
 <?php
 require "includes/sesion.php";
-requerirLogin();
-require "includes/conexion.php";
-require "includes/api_config.php";
+require "includes/api_football.php";
+requerirAdmin();
 
-// Ligas que podemos importar: id en la API => [nombre visible, division en TU BD]
+$cuenta = cuentaActual();
 
-    $ligas = [
+// Ligas que podemos importar: id en la API => [nombre visible, división en nuestra BD]
+$ligas = [
     140 => ["LaLiga (Primera)", "Primera"],
     141 => ["LaLiga 2 (Segunda)", "Segunda"],
-    435 => ["Primera RFEF", "Primera RFEF"],   // <- pon aquí el id real que veas
+    435 => ["Primera RFEF", "Primera RFEF"],   // <- comprueba el id real en la API
 ];
-
+$temporada = (int) date("n") >= 7 ? (int) date("Y") : (int) date("Y") - 1;   // la temporada en curso
 
 $mensaje = "";
 
-if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    $idLiga   = $_POST["liga"];
-    $division = $ligas[$idLiga][1];
+if ($_SERVER["REQUEST_METHOD"] === "POST") {
+    comprobarCsrf();
 
-    // 1. Pedir los equipos de la liga a la API
-    $ch = curl_init("https://" . API_FOOTBALL_HOST . "/teams?league=" . $idLiga . "&season=2023");
-    curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-    curl_setopt($ch, CURLOPT_HTTPHEADER, ["x-apisports-key: " . API_FOOTBALL_KEY]);
-    $datos = json_decode(curl_exec($ch), true);
-    curl_close($ch);
+    $idLiga = (int) ($_POST["liga"] ?? 0);
+    if (!isset($ligas[$idLiga])) {
+        $mensaje = "⚠️ Liga no válida.";
+    } else {
+        $division = $ligas[$idLiga][1];
+        [$datos, $error] = llamarApiFootball("/teams?league=$idLiga&season=$temporada");
 
-    $equiposApi = $datos["response"] ?? [];
-
-    // 2. Dos consultas preparadas: una para comprobar, otra para insertar
-    $comprobar = $conexion->prepare("SELECT id_equipo FROM equipos WHERE nombre = ?");
-    $insertar  = $conexion->prepare(
-        "INSERT INTO equipos (nombre, ciudad, division, presupuesto, estilo_juego, objetivo, politica_edad, caracter, valores)
-         VALUES (?, ?, ?, 0, 'posesion', 'media tabla', 'mixta', 'equilibrado', 'Por definir')"
-    );
-
-    $nuevos = 0;
-    $saltados = 0;
-    foreach ($equiposApi as $item) {
-        $nombre = $item["team"]["name"];
-        $ciudad = $item["venue"]["city"] ?? "";
-
-        // ¿Ya existe un equipo con ese nombre exacto?
-        $comprobar->bind_param("s", $nombre);
-        $comprobar->execute();
-        $existe = $comprobar->get_result()->fetch_assoc();
-
-        if ($existe) {
-            $saltados++;                       // ya estaba: no lo duplico
+        if ($error) {
+            $mensaje = "⚠️ " . $error;
         } else {
-            $insertar->bind_param("sss", $nombre, $ciudad, $division);
-            $insertar->execute();
-            $nuevos++;
+            $comprobar = $conexion->prepare("SELECT 1 FROM equipos WHERE id_cuenta = ? AND nombre = ?");
+            $insertar  = $conexion->prepare(
+                "INSERT INTO equipos (id_cuenta, nombre, ciudad, division) VALUES (?, ?, ?, ?)"
+            );
+
+            $nuevos = 0;
+            $saltados = 0;
+            foreach ($datos["response"] ?? [] as $item) {
+                $nombre = mb_substr(trim($item["team"]["name"] ?? ""), 0, 120);
+                $ciudad = mb_substr(trim($item["venue"]["city"] ?? ""), 0, 120);
+                if ($nombre === "") continue;
+
+                $comprobar->bind_param("is", $cuenta, $nombre);
+                $comprobar->execute();
+                if ($comprobar->get_result()->fetch_row()) {
+                    $saltados++;
+                } else {
+                    $insertar->bind_param("isss", $cuenta, $nombre, $ciudad, $division);
+                    $insertar->execute();
+                    $nuevos++;
+                }
+            }
+            $mensaje = "✅ $nuevos equipos nuevos importados · $saltados ya existían.";
         }
     }
-
-    $mensaje = "✅ $nuevos equipos nuevos importados · $saltados ya existían.";
 }
 ?>
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Importar liga - ScoutFit</title>
-    <link rel="stylesheet" href="css/estilos.css?v=7">
+    <link rel="stylesheet" href="css/estilos.css?v=9">
 </head>
 <body>
     <?php require "includes/menu.php"; ?>
     <h1>Importar equipos de una liga</h1>
 
-    <?php if ($mensaje): ?><p><?= $mensaje ?></p><?php endif; ?>
+    <?php if ($mensaje): ?><p class="aviso"><?= e($mensaje) ?></p><?php endif; ?>
 
-    <form method="post">
-        <label>Liga:</label>
-        <select name="liga" required>
-            <?php foreach ($ligas as $idLiga => $info): ?>
-            <option value="<?= $idLiga ?>"><?= $info[0] ?></option>
-            <?php endforeach; ?>
-        </select>
+    <form method="post" class="formulario formulario-estrecho">
+        <?= campoCsrf() ?>
+        <div class="campo">
+            <label>Liga (temporada <?= $temporada ?>/<?= $temporada + 1 ?>):</label>
+            <select name="liga" required>
+                <?php foreach ($ligas as $idLiga => $info): ?>
+                <option value="<?= $idLiga ?>"><?= e($info[0]) ?></option>
+                <?php endforeach; ?>
+            </select>
+        </div>
         <button type="submit">Importar equipos</button>
     </form>
 </body>

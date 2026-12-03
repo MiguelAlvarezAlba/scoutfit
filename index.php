@@ -1,33 +1,40 @@
 <?php
-require "includes/conexion.php";
+require "includes/sesion.php";
+requerirLogin();
 
-// Contadores para la portada (uno te lo doy, el otro es tuyo)
-$totalEquipos = $conexion->query("SELECT COUNT(*) AS total FROM equipos")->fetch_assoc()["total"];
-$totalJugadores = $conexion->query("SELECT COUNT(*) AS total FROM jugadores")->fetch_assoc()["total"];
+$cuenta = cuentaActual();
+
+$stmt = $conexion->prepare(
+    "SELECT (SELECT COUNT(*) FROM equipos   WHERE id_cuenta = ?) AS equipos,
+            (SELECT COUNT(*) FROM jugadores WHERE id_cuenta = ?) AS jugadores"
+);
+$stmt->bind_param("ii", $cuenta, $cuenta);
+$stmt->execute();
+$totales = $stmt->get_result()->fetch_assoc();
 ?>
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <title> ScoutFit ⚽ - Inicio</title>
-    <link rel="stylesheet" href="css/estilos.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ScoutFit ⚽ - Inicio</title>
+    <link rel="stylesheet" href="css/estilos.css?v=9">
 </head>
 <body>
     <?php require "includes/menu.php"; ?>
 
     <h1>ScoutFit ⚽</h1>
-    <p>Una herramienta que, antes de fichar a un jugador, te dice en un % si encaja con el estilo de
-    juego del club, su presupuesto y sus valores — y te explica por qué. Es, en esencia, data scouting: lo
-    que hacen hoy los departamentos de datos de los clubes profesionales.</p>
+    <p>Antes de fichar a un jugador, ScoutFit te dice en un % si encaja con el estilo de juego del club,
+    su presupuesto y sus valores, y te explica por qué.</p>
 
-    <!-- Contadores -->
-    <p><strong><?= $totalEquipos ?></strong> clubes · <strong><?= $totalJugadores ?></strong> jugadores en la base de datos</p>
+    <p><strong><?= (int) $totales["equipos"] ?></strong> clubes ·
+       <strong><?= (int) $totales["jugadores"] ?></strong> jugadores en la base de datos de <?= e($_SESSION["cuenta_nombre"]) ?></p>
 
-    <!-- Accesos directos a las 3 secciones -->
-<ul class="tarjetas">
-    <li><a href="equipos.php">Explorar equipos</a></li>
-    <li><a href="jugadores.php">Explorar jugadores</a></li>
-    <li><a href="compatibilidad.php">Calcular compatibilidad</a></li>
-</ul>
+    <ul class="tarjetas">
+        <li><a href="equipos.php">Explorar equipos</a></li>
+        <li><a href="jugadores.php">Explorar jugadores</a></li>
+        <li><a href="compatibilidad.php">Calcular compatibilidad</a></li>
+        <li><a href="top.php">Mejores fichajes</a></li>
+    </ul>
 </body>
 </html>

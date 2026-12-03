@@ -1,5 +1,10 @@
 <?php
 require "includes/sesion.php";
-session_destroy();   // borra la sesión entera
+
+// Cerrar sesión por POST con token: un enlace de otra web no puede echarte
+if ($_SERVER["REQUEST_METHOD"] === "POST") {
+    comprobarCsrf();
+    cerrarSesion();
+}
 header("Location: login.php");
 exit;
