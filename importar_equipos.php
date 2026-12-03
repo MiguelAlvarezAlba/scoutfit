@@ -1,5 +1,5 @@
 <?php
-require "includes/sesion.php";
+require_once "includes/sesion.php";
 requerirLogin();
 require "includes/conexion.php";
 require "includes/api_config.php";

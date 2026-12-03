@@ -1,5 +1,5 @@
 <?php
-require "includes/sesion.php";
+require_once "includes/sesion.php";
 requerirLogin();               // borrar es destructivo -> solo logueado
 require "includes/conexion.php";
 

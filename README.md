@@ -3,7 +3,7 @@
 Aplicación web que, **antes de fichar a un jugador, calcula en un % si encaja con un club**
 según su perfil deportivo, económico, de edad y de valores — y explica por qué.
 En esencia, una herramienta de *data scouting* pensada para clubes modestos
-(Segunda División y categorías inferiores) que no disponen de grandes departamentos de datos.
+(Segunda RFEF, Tercera RFEF y fútbol regional) que no disponen de grandes departamentos de datos.
 
 Proyecto desarrollado para las prácticas (FCT) del Grado Superior de Desarrollo de Aplicaciones Web (DAW).
 

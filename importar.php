@@ -1,5 +1,5 @@
 <?php
-require "includes/sesion.php";
+require_once "includes/sesion.php";
 requerirLogin();                 // importar ESCRIBE en la BD -> solo logueado
 require "includes/conexion.php";
 require "includes/api_config.php";

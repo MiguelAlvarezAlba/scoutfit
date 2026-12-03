@@ -1,6 +1,6 @@
 <?php
 require "includes/conexion.php";
-require "includes/sesion.php";
+require_once "includes/sesion.php";
 require_once "includes/roles.php";
 requerirLogin();
 

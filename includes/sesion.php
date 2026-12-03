@@ -4,13 +4,21 @@ session_start();
 
 // ¿Hay alguien logueado ahora mismo?
 function estaLogueado() {
-    return isset($_SESSION["usuario_id"]);
+    return isset($_SESSION["usuario_id"]) && isset($_SESSION["bd"]);
 }
 
 // Protege una página: si no has iniciado sesión, te manda al login
 function requerirLogin() {
     if (!estaLogueado()) {
         header("Location: login.php");
+        exit;
+    }
+}
+// Solo el admin del club puede entrar (si no, a la portada)
+function requerirAdmin() {
+    requerirLogin();
+    if ($_SESSION["usuario_rol"] != "admin") {
+        header("Location: index.php");
         exit;
     }
 }

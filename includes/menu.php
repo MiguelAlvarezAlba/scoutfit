@@ -10,9 +10,17 @@ if (session_status() === PHP_SESSION_NONE) {
     <a href="jugadores.php">Jugadores</a>
     <a href="compatibilidad.php">Compatibilidad</a>
     <a href="top.php">Mejores fichajes</a>
+  
+
+
+    
+
+    <?php if (($_SESSION["usuario_rol"] ?? "") == "admin"): ?>
+        <a href="usuarios.php">Usuarios</a>
+    <?php endif; ?>
 
     <?php if (isset($_SESSION["usuario_id"])): ?>
-        <a href="logout.php">Salir (<?= $_SESSION["usuario_email"] ?>)</a>
+        <a href="logout.php">Salir (<?= htmlspecialchars($_SESSION["usuario_email"]) ?>)</a>
     <?php else: ?>
         <a href="login.php">Entrar</a>
     <?php endif; ?>
