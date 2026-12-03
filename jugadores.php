@@ -22,7 +22,7 @@ $resultado = $stmt->get_result();
     <head>
         <meta charset="UTF-8">
         <title>Jugadores - Scouting</title>
-        <link rel="stylesheet" href="css/estilos.css">
+        <link rel="stylesheet" href="css/estilos.css?v=9">
     </head>
     <body>
         <?php require "includes/menu.php"; ?>

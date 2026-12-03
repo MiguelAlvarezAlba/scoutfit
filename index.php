@@ -10,7 +10,7 @@ $totalJugadores = $conexion->query("SELECT COUNT(*) AS total FROM jugadores")->f
 <head>
     <meta charset="UTF-8">
     <title> ScoutFit ⚽ - Inicio</title>
-    <link rel="stylesheet" href="css/estilos.css">
+    <link rel="stylesheet" href="css/estilos.css?v=9">
 </head>
 <body>
     <?php require "includes/menu.php"; ?>

@@ -56,7 +56,7 @@ if (isset($_GET["jugador"]) && isset($_GET["equipo"])) {
 <head>
     <meta charset="UTF-8">
     <title>Compatibilidad - ScoutFit</title>
-    <link rel="stylesheet" href="css/estilos.css">
+    <link rel="stylesheet" href="css/estilos.css?v=9">
 </head>
 <body>
     <h1>Motor de compatibilidad</h1>
