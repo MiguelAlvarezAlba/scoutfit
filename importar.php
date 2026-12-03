@@ -67,7 +67,7 @@ $listaEquipos = $conexion->query("SELECT id_equipo, nombre FROM equipos ORDER BY
 <head>
     <meta charset="UTF-8">
     <title>Importar plantilla - ScoutFit</title>
-    <link rel="stylesheet" href="css/estilos.css?v=6">
+    <link rel="stylesheet" href="css/estilos.css?v=9">
 </head>
 <body>
     <?php require "includes/menu.php"; ?>

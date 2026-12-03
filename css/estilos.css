@@ -18,6 +18,16 @@ h1 {
     padding-bottom: 10px;
 }
 
+/* Enlaces sueltos en el texto: verde claro legible sobre fondo oscuro
+   (el azul por defecto del navegador casi no se ve). Los del menú, tablas
+   y tarjetas tienen sus propias reglas más abajo y no se ven afectados
+   (por eso aquí solo va "a", sin :visited ni :hover, que pisarían esas reglas). */
+a {
+    color: #2dd486;
+    text-decoration-color: #2dd486;
+    text-underline-offset: 3px;
+}
+
 /* ===== Tabla ===== */
 table {
     border-collapse: collapse;           /* sin esto, bordes dobles feos */

@@ -33,7 +33,7 @@ $iniciales = mb_substr($partes[0], 0, 1) . mb_substr(end($partes), 0, 1);
 <head>
     <meta charset="UTF-8">
     <title><?= htmlspecialchars($jugador["nombre"]) ?> - ScoutFit</title>
-    <link rel="stylesheet" href="css/estilos.css?v=4">
+    <link rel="stylesheet" href="css/estilos.css?v=9">
 </head>
 <body>
     <?php require "includes/menu.php"; ?>

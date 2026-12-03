@@ -40,7 +40,7 @@ function cabecera($col, $texto) {
 <head>
     <meta charset="UTF-8">
     <title>Equipos - ScoutFit</title>
-    <link rel="stylesheet" href="css/estilos.css?v=8">
+    <link rel="stylesheet" href="css/estilos.css?v=9">
 </head>
 <body>
     <?php require "includes/menu.php"; ?>

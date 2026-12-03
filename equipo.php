@@ -52,7 +52,7 @@ $iniciales = mb_substr($partes[0], 0, 1) . (isset($partes[1]) ? mb_substr($parte
 <head>
     <meta charset="UTF-8">
     <title><?= htmlspecialchars($equipo["nombre"]) ?> - ScoutFit</title>
-    <link rel="stylesheet" href="css/estilos.css?v=7">
+    <link rel="stylesheet" href="css/estilos.css?v=9">
 </head>
 <body>
     <?php require "includes/menu.php"; ?>

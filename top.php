@@ -56,7 +56,7 @@ if (isset($_GET["equipo"]) && $_GET["equipo"] != "") {
 <head>
     <meta charset="UTF-8">
     <title>Mejores fichajes - ScoutFit</title>
-    <link rel="stylesheet" href="css/estilos.css?v=5">
+    <link rel="stylesheet" href="css/estilos.css?v=9">
 </head>
 <body>
     <?php require "includes/menu.php"; ?>

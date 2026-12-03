@@ -50,7 +50,7 @@ function sel($valor, $actual) {
 <head>
     <meta charset="UTF-8">
     <title>Editar: <?= htmlspecialchars($equipo["nombre"]) ?> - ScoutFit</title>
-    <link rel="stylesheet" href="css/estilos.css?v=7">
+    <link rel="stylesheet" href="css/estilos.css?v=9">
 </head>
 <body>
     <?php require "includes/menu.php"; ?>
