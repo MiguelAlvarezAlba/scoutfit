@@ -95,6 +95,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         <button type="submit">Entrar</button>
     </form>
 
-    <p>¿Tu club todavía no usa ScoutFit? Escríbenos para pedir una demo.</p>
+    <p>¿Tu club todavía no usa ScoutFit? <a href="registro.php">Crea una cuenta de prueba</a></p>
 </body>
 </html>

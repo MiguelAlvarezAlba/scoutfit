@@ -16,5 +16,6 @@
         </form>
     <?php else: ?>
         <a href="login.php">Entrar</a>
+        <a href="registro.php">Crear cuenta</a>
     <?php endif; ?>
 </nav>

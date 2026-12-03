@@ -9,8 +9,11 @@ Para cada cambio: **qué fallo había**, **cómo se aprovecharía** y **cómo se
 
 - **Fallo:** `registro.php` era público e insertaba a cualquiera con `rol = 'admin'`.
 - **Ataque:** cualquiera que encontrase la URL se creaba una cuenta y podía editar o borrar todos los datos.
-- **Arreglo:** se elimina el registro público. Las cuentas de club se crean desde la terminal del servidor
-  (`scripts/crear_cuenta.php`) y cada administrador da de alta a sus usuarios en `usuarios.php`.
+- **Arreglo:** `registro.php` ya no da acceso a los datos existentes: ahora **crea un club nuevo**
+  (cuenta de prueba de 30 días, vacía) cuyo primer usuario es su administrador. En una transacción se insertan la cuenta y el usuario;
+  si algo falla, no se guarda ninguno de los dos.
+  Ese administrador da de alta a sus ojeadores en `usuarios.php` (pantalla de administración de usuarios).
+  Para clubes que pagan una licencia o se instalan a mano está `scripts/crear_cuenta.php`, que solo se ejecuta desde la terminal.
   Hay dos roles: **admin** (gestiona usuarios, borra, importa) y **ojeador** (consulta y edita jugadores).
   Las comprobaciones están en `requerirLogin()` y `requerirAdmin()` de `includes/sesion.php`.
 
@@ -106,6 +109,19 @@ Batería de pruebas de extremo a extremo con `curl` contra el servidor (28 casos
 - Un nombre con `<script>` se muestra como texto y no se ejecuta.
 - Un `ORDER BY` manipulado en la URL no rompe la consulta.
 - 5 contraseñas erróneas → cuenta bloqueada. Suscripción caducada → no se puede entrar.
+
+## Preguntas que te puede hacer el tribunal (y por dónde va la respuesta)
+
+1. **¿Qué es un ataque CSRF y cómo lo evitas?** → Apartado 2. Pon el ejemplo de la etiqueta `<img>` y explica que el token está en la sesión y la web atacante no lo puede leer.
+2. **¿Por qué `hash_equals` y no `==`?** → Compara en tiempo constante, así no se puede ir adivinando el token midiendo cuánto tarda la comparación.
+3. **¿Qué diferencia hay entre `password_hash` y cifrar?** → Es un *hash* de un solo sentido con sal aleatoria (bcrypt), no se puede "descifrar". `password_verify` vuelve a calcularlo y compara.
+4. **¿Cómo garantizas que un club no ve datos de otro?** → `id_cuenta` en la sesión y `AND id_cuenta = ?` en todas las consultas. Enséñalo en directo: cambia el `?id=` en la URL y sale 404.
+5. **¿Por qué no usar una base de datos por club?** → Apartado "Multi-cuenta": mantenimiento y copias de seguridad.
+6. **¿Qué pasa si borro un equipo con jugadores?** → `ON DELETE SET NULL`: los jugadores pasan a agentes libres. Las estadísticas usan `CASCADE` porque sin su jugador no tienen sentido.
+7. **¿Por qué el `ORDER BY` no va con `?`?** → Los parámetros solo sustituyen *valores*, no nombres de columna. Por eso se usa una lista blanca.
+8. **¿Qué es `session_regenerate_id`?** → Apartado 3 (fijación de sesión).
+9. **¿Cómo funciona el motor?** → `includes/motor.php`: cinco notas de 0 a 100, media ponderada (30/20/20/15/15) y veto económico que deja el resultado como mucho en 30 %.
+10. **¿Por qué el registro es público si antes era un fallo?** → Antes daba permisos sobre los datos de todos. Ahora crea una cuenta vacía y aislada.
 
 ## Pendiente (ideas para seguir)
 
