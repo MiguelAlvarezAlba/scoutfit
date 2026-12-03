@@ -1,23 +1,24 @@
 <?php
-require "includes/conexion.php";
+require "includes/sesion.php";
+require_once "includes/catalogos.php";
+requerirLogin();
 
-$buscarRaw = $_GET["buscar"] ?? "";
+$cuenta    = cuentaActual();
+$buscarRaw = (string) ($_GET["buscar"] ?? "");
 $buscar    = "%" . $buscarRaw . "%";
-$division  = $_GET["division"] ?? "";
+$division  = enLista($_GET["division"] ?? "", DIVISIONES, "");
 
-// --- ORDENACIÓN SEGURA ---
-// El ORDER BY no admite ? (prepared statement), así que usamos LISTA BLANCA:
-// solo se permite ordenar por estas columnas. Lo demás se ignora.
+// El ORDER BY no admite ? (prepared statement), así que usamos LISTA BLANCA
 $columnasValidas = ["nombre", "division", "objetivo", "politica_edad", "estilo_juego"];
-$orden = in_array($_GET["orden"] ?? "", $columnasValidas) ? $_GET["orden"] : "nombre";
+$orden = enLista($_GET["orden"] ?? "", $columnasValidas, "nombre");
 $dir   = (($_GET["dir"] ?? "asc") === "desc") ? "desc" : "asc";
 
 $stmt = $conexion->prepare(
     "SELECT * FROM equipos
-     WHERE nombre LIKE ? AND (division = ? OR ? = '')
+     WHERE id_cuenta = ? AND nombre LIKE ? AND (division = ? OR ? = '')
      ORDER BY $orden $dir"
 );
-$stmt->bind_param("sss", $buscar, $division, $division);
+$stmt->bind_param("isss", $cuenta, $buscar, $division, $division);
 $stmt->execute();
 $resultado = $stmt->get_result();
 
@@ -32,32 +33,37 @@ function cabecera($col, $texto) {
         "orden"    => $col,
         "dir"      => $nuevaDir,
     ]);
-    echo "<th><a href='equipos.php?$params'>" . $texto . $flecha . "</a></th>";
+    echo "<th><a href='equipos.php?" . e($params) . "'>" . e($texto) . $flecha . "</a></th>";
 }
 ?>
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Equipos - ScoutFit</title>
-    <link rel="stylesheet" href="css/estilos.css?v=8">
+    <link rel="stylesheet" href="css/estilos.css?v=9">
 </head>
 <body>
     <?php require "includes/menu.php"; ?>
     <h1>Equipos</h1>
+    <p class="acciones-ficha">
+        <a href="equipo_editar.php">➕ Añadir equipo</a>
+        <?php if (esAdmin()): ?><a href="importar_equipos.php">⬇️ Importar liga</a><?php endif; ?>
+    </p>
 
-    <form method="get">
-        <input type="text" name="buscar" placeholder="Buscar equipo..."
-               value="<?= htmlspecialchars($buscarRaw) ?>">
+    <form method="get" class="filtros">
+        <input type="text" name="buscar" placeholder="Buscar equipo..." value="<?= e($buscarRaw) ?>">
         <select name="division">
             <option value="">Todas las divisiones</option>
-            <option value="Primera" <?= $division == "Primera" ? "selected" : "" ?>>Primera</option>
-            <option value="Segunda" <?= $division == "Segunda" ? "selected" : "" ?>>Segunda</option>
-            <option value="Primera RFEF" <?= $division == "Primera RFEF" ? "selected" : "" ?>>Primera RFEF</option>
+            <?php foreach (DIVISIONES as $d): ?>
+            <option value="<?= e($d) ?>" <?= $division === $d ? "selected" : "" ?>><?= e($d) ?></option>
+            <?php endforeach; ?>
         </select>
         <button type="submit">Buscar</button>
     </form>
 
+    <div class="tabla-scroll">
     <table>
         <tr>
             <?php
@@ -70,13 +76,14 @@ function cabecera($col, $texto) {
         </tr>
         <?php while ($equipo = $resultado->fetch_assoc()): ?>
         <tr>
-            <td><a href="equipo.php?id=<?= $equipo["id_equipo"] ?>"><?= htmlspecialchars($equipo["nombre"]) ?></a></td>
-            <td><?= htmlspecialchars($equipo["division"]) ?></td>
-            <td><?= htmlspecialchars($equipo["objetivo"]) ?></td>
-            <td><?= htmlspecialchars($equipo["politica_edad"]) ?></td>
-            <td><?= htmlspecialchars($equipo["estilo_juego"]) ?></td>
+            <td><a href="equipo.php?id=<?= (int) $equipo["id_equipo"] ?>"><?= e($equipo["nombre"]) ?></a></td>
+            <td><?= e($equipo["division"]) ?></td>
+            <td><?= e($equipo["objetivo"]) ?></td>
+            <td><?= e($equipo["politica_edad"]) ?></td>
+            <td><?= e($equipo["estilo_juego"]) ?></td>
         </tr>
         <?php endwhile; ?>
     </table>
+    </div>
 </body>
 </html>

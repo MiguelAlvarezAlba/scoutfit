@@ -1,48 +1,29 @@
 <?php
-require "includes/conexion.php";
-require "includes/menu.php";
-require "includes/motor.php";   // el motor vive AQUÍ y solo aquí (DRY)
+require "includes/sesion.php";
+require "includes/motor.php";       // el motor vive AQUÍ y solo aquí (DRY)
+require "includes/consultas.php";
+requerirLogin();
 
-// Listas para los desplegables
-$listaJugadores = $conexion->query("SELECT id_jugador, nombre FROM jugadores ORDER BY nombre");
-$listaEquipos   = $conexion->query("SELECT id_equipo, nombre FROM equipos ORDER BY nombre");
+$cuenta = cuentaActual();
+$listaJugadores = listaSimple($conexion, "jugadores", $cuenta);
+$listaEquipos   = listaSimple($conexion, "equipos", $cuenta);
+
+$idJ = idDeGet("jugador");
+$idE = idDeGet("equipo");
 
 $resultado = null;
 $vetado = false;
 
-if (isset($_GET["jugador"]) && isset($_GET["equipo"])) {
-
-    $idJ = $_GET["jugador"];
-    $idE = $_GET["equipo"];
-
-    // Cargar el jugador (con su edad calculada)
-    $stmt = $conexion->prepare(
-        "SELECT j.*, TIMESTAMPDIFF(YEAR, j.fecha_nac, CURDATE()) AS edad
-         FROM jugadores j WHERE j.id_jugador = ?"
-    );
-    $stmt->bind_param("i", $idJ);
-    $stmt->execute();
-    $jugador = $stmt->get_result()->fetch_assoc();
-
-    // Cargar el club (con el valor medio de su plantilla)
-    $stmt = $conexion->prepare(
-        "SELECT e.*,
-                (SELECT IFNULL(AVG(valor_mercado), 0) FROM jugadores
-                 WHERE id_equipo = e.id_equipo) AS valor_medio_plantilla
-         FROM equipos e WHERE e.id_equipo = ?"
-    );
-    $stmt->bind_param("i", $idE);
-    $stmt->execute();
-    $equipo = $stmt->get_result()->fetch_assoc();
+if ($idJ && $idE) {
+    $jugador = cargarJugador($conexion, $idJ, $cuenta);
+    $equipo  = cargarClub($conexion, $idE, $cuenta);
 
     if ($jugador && $equipo) {
-        // Una sola llamada al motor (la lógica está en includes/motor.php)
         $r = calcularFit($jugador, $equipo);
         $notas     = $r["notas"];
         $resultado = $r["fit"];
         $vetado    = $r["vetado"];
 
-        // Veredicto en texto según el resultado final
         if ($resultado >= 75)      $veredicto = "Fichaje muy recomendado";
         elseif ($resultado >= 50)  $veredicto = "Fichaje viable, con matices";
         elseif ($resultado >= 30)  $veredicto = "Poco recomendable";
@@ -55,34 +36,36 @@ if (isset($_GET["jugador"]) && isset($_GET["equipo"])) {
 <html lang="es">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Compatibilidad - ScoutFit</title>
-    <link rel="stylesheet" href="css/estilos.css">
+    <link rel="stylesheet" href="css/estilos.css?v=9">
 </head>
 <body>
+    <?php require "includes/menu.php"; ?>
     <h1>Motor de compatibilidad</h1>
 
-    <form method="get">
+    <form method="get" class="filtros">
         <select name="jugador" required>
             <option value="">-- Elige jugador --</option>
-            <?php while ($j = $listaJugadores->fetch_assoc()): ?>
-            <option value="<?= $j["id_jugador"] ?>"><?= htmlspecialchars($j["nombre"]) ?></option>
-            <?php endwhile; ?>
+            <?php foreach ($listaJugadores as $j): ?>
+            <option value="<?= (int) $j["id"] ?>" <?= $idJ == $j["id"] ? "selected" : "" ?>><?= e($j["nombre"]) ?></option>
+            <?php endforeach; ?>
         </select>
 
         <select name="equipo" required>
             <option value="">-- Elige club --</option>
-            <?php while ($e = $listaEquipos->fetch_assoc()): ?>
-            <option value="<?= $e["id_equipo"] ?>"><?= htmlspecialchars($e["nombre"]) ?></option>
-            <?php endwhile; ?>
+            <?php foreach ($listaEquipos as $eq): ?>
+            <option value="<?= (int) $eq["id"] ?>" <?= $idE == $eq["id"] ? "selected" : "" ?>><?= e($eq["nombre"]) ?></option>
+            <?php endforeach; ?>
         </select>
 
         <button type="submit">Calcular encaje</button>
     </form>
 
     <?php if ($resultado !== null): ?>
-        <h2><?= htmlspecialchars($jugador["nombre"]) ?> → <?= htmlspecialchars($equipo["nombre"]) ?></h2>
-        <p style="font-size: 48px; margin: 10px 0;"><strong><?= $resultado ?>%</strong></p>
-        <p><strong><?= $veredicto ?></strong></p>
+        <h2><?= e($jugador["nombre"]) ?> → <?= e($equipo["nombre"]) ?></h2>
+        <p class="fit-grande"><strong><?= (int) $resultado ?>%</strong></p>
+        <p><strong><?= e($veredicto) ?></strong></p>
 
         <?php if ($vetado): ?>
             <p>⚠️ Operación inviable económicamente</p>
@@ -93,8 +76,8 @@ if (isset($_GET["jugador"]) && isset($_GET["equipo"])) {
                 <tr><th>Dimensión</th><th>Nota</th></tr>
                 <?php foreach ($notas as $nombre => $n): ?>
                 <tr>
-                    <td><?= $nombre ?></td>
-                    <td><?= $n["nota"] ?> / 100</td>
+                    <td><?= e($nombre) ?></td>
+                    <td><?= round($n["nota"]) ?> / 100</td>
                 </tr>
                 <?php endforeach; ?>
             </table>
@@ -104,16 +87,10 @@ if (isset($_GET["jugador"]) && isset($_GET["equipo"])) {
             </div>
         </div>
 
-        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
         <script>
-        <?php
-        $valoresNotas = [];
-        foreach ($notas as $n) {
-            $valoresNotas[] = $n["nota"];
-        }
-        ?>
-        const notas = <?= json_encode($valoresNotas) ?>;
-        const dimensiones = <?= json_encode(array_keys($notas)) ?>;
+        const notas = <?= json_encode(array_map(fn($n) => round($n["nota"]), array_values($notas))) ?>;
+        const dimensiones = <?= json_encode(array_keys($notas), JSON_HEX_TAG | JSON_HEX_AMP) ?>;
         const colores = notas.map(n => n >= 70 ? "#2dd486" : (n >= 40 ? "#f0c040" : "#e05252"));
 
         new Chart(document.getElementById("desglose"), {
@@ -127,7 +104,7 @@ if (isset($_GET["jugador"]) && isset($_GET["equipo"])) {
                 indexAxis: "y",
                 scales: {
                     x: { min: 0, max: 100, grid: { color: "#2a3247" }, ticks: { color: "#e8e8e8" } },
-                    y: { grid: { display: false }, ticks: { color: "#e8e8e8", font: { size: 16, weight: "bold" } } }
+                    y: { grid: { display: false }, ticks: { color: "#e8e8e8", font: { size: 14, weight: "bold" } } }
                 },
                 plugins: { legend: { display: false } }
             }
