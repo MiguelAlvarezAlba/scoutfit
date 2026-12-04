@@ -1,6 +1,6 @@
 <?php
 require_once "includes/sesion.php";
-requerirAdmin();               // borrar es destructivo -> solo logueado
+requerirAdmin();               // borrar es destructivo 
 require "includes/conexion.php";
 
 if ($_SERVER["REQUEST_METHOD"] !== "POST") {

@@ -69,8 +69,9 @@ $iniciales = mb_substr($partes[0], 0, 1) . (isset($partes[1]) ? mb_substr($parte
             
             <input type="hidden" name="id" value="<?= $equipo["id_equipo"] ?>">
             <button type="submit">🗑️ Borrar</button>
-        <?php endif; ?> 
         </form>
+        <?php endif; ?> 
+        
         <?php endif; ?> 
     </div>
 
