@@ -56,14 +56,22 @@ $iniciales = mb_substr($partes[0], 0, 1) . (isset($partes[1]) ? mb_substr($parte
 </head>
 <body>
     <?php require "includes/menu.php"; ?>
+    <?php if (($_GET["error"] ?? "") == "jugadores"): ?>
+    <?= "⚠️ No se puede borrar: el equipo todavía tiene jugadores." ?>
+<?php endif; ?>
 
-    <div class="acciones-ficha">
+        <div class="acciones-ficha">    
         <a href="equipos.php">← Volver al listado</a>
         <?php if (estaLogueado()): ?>
         <a href="equipo_editar.php?id=<?= $equipo["id_equipo"] ?>">✏️ Editar</a>
-        <a href="borrar_equipo.php?id=<?= $equipo["id_equipo"] ?>"
-           onclick="return confirm('¿Seguro que quieres borrar este equipo?')">🗑️ Borrar</a>
-        <?php endif; ?>
+       <?php if ($_SESSION["usuario_rol"] == "admin"): ?>
+        <form action="borrar_equipo.php" method="POST" onsubmit="return confirm('¿Seguro que quieres borrar este equipo?');">
+            
+            <input type="hidden" name="id" value="<?= $equipo["id_equipo"] ?>">
+            <button type="submit">🗑️ Borrar</button>
+        <?php endif; ?> 
+        </form>
+        <?php endif; ?> 
     </div>
 
     <!-- Cabecera -->
