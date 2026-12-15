@@ -39,7 +39,10 @@ $equipo = $stmt->get_result()->fetch_assoc();
 if (!$equipo) {
     die("Equipo no encontrado");
 }
-
+$stmt = $conexion->prepare("SELECT id_jugador, nombre, posicion FROM jugadores WHERE id_equipo = ? ORDER BY nombre");
+$stmt->bind_param("i", $id);
+$stmt->execute();
+$plantilla = $stmt->get_result();
 // Función rápida para marcar la opción seleccionada
 function sel($valor, $actual) {
     return $valor == $actual ? "selected" : "";
@@ -143,5 +146,18 @@ function sel($valor, $actual) {
 
         <button type="submit">Guardar cambios</button>
     </form>
+    <h2>Plantilla</h2>
+<?php while ($j = $plantilla->fetch_assoc()): ?>
+    <div class="fila-plantilla">
+        <?= htmlspecialchars($j["nombre"]) ?> · <?= htmlspecialchars($j["posicion"]) ?>
+         <?php if (($_SESSION["usuario_rol"] ?? "") == "admin"): ?>
+        <form action="borrar_jugador.php" method="POST" onsubmit="return confirm('¿Seguro que quieres borrar este jugador?');">
+            <input type="hidden" name="id" value="<?= $j["id_jugador"] ?>">
+            <input type="hidden" name="csrf" value="<?= tokenCsrf() ?>">
+            <button type="submit">🗑️ Borrar jugador</button>
+        </form>
+        <?php endif; ?>
+    </div>
+<?php endwhile; ?>
 </body>
 </html>

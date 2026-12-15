@@ -22,3 +22,16 @@ function requerirAdmin() {
         exit;
     }
 }
+
+function tokenCsrf() {
+    if (empty($_SESSION["csrf"])) {
+        $_SESSION["csrf"] = bin2hex(random_bytes(32));
+    }
+    return $_SESSION["csrf"];
+}
+
+function comprobarCsrf() {
+    if (!hash_equals($_SESSION["csrf"] ?? "", $_POST["csrf"] ?? "")) {
+        die("Petición no válida");
+    }
+}

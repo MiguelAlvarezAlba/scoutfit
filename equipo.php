@@ -68,6 +68,7 @@ $iniciales = mb_substr($partes[0], 0, 1) . (isset($partes[1]) ? mb_substr($parte
         <form action="borrar_equipo.php" method="POST" onsubmit="return confirm('¿Seguro que quieres borrar este equipo?');">
             
             <input type="hidden" name="id" value="<?= $equipo["id_equipo"] ?>">
+            <input type="hidden" name="csrf" value="<?= tokenCsrf() ?>">
             <button type="submit">🗑️ Borrar</button>
         </form>
         <?php endif; ?> 

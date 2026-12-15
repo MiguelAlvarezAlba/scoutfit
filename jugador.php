@@ -1,5 +1,6 @@
 <?php
 require "includes/conexion.php";
+require_once "includes/sesion.php";
 
 $id = $_GET["id"];
 
@@ -41,6 +42,13 @@ $iniciales = mb_substr($partes[0], 0, 1) . mb_substr(end($partes), 0, 1);
     <div class="acciones-ficha">
         <a href="jugadores.php">← Volver al listado</a>
         <a href="jugador_editar.php?id=<?= $jugador["id_jugador"] ?>">✏️ Editar jugador</a>
+        <?php if (($_SESSION["usuario_rol"] ?? "") == "admin"): ?>
+        <form action="borrar_jugador.php" method="POST" onsubmit="return confirm('¿Seguro que quieres borrar este jugador?');">
+            <input type="hidden" name="id" value="<?= $jugador["id_jugador"] ?>">
+            <input type="hidden" name="csrf" value="<?= tokenCsrf() ?>">
+            <button type="submit">🗑️ Borrar jugador</button>
+        </form>
+        <?php endif; ?>
     </div>
 
     <!-- Cabecera -->
