@@ -1,4 +1,7 @@
 <?php
+ini_set("display_errors", "0");   // no mostrar errores al usuario
+ini_set("log_errors", "1");       // pero sí guardarlos en el log
+error_reporting(E_ALL);
 // Arranca la sesión (debe ir SIEMPRE antes de imprimir nada en la página)
 session_start();
 
