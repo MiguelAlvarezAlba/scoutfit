@@ -13,6 +13,7 @@ $mensaje = "";
 
 // ¿Han enviado el formulario? (POST = escribir)
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
+comprobarCsrf();
 
     // Si eligió "Agente libre", el equipo es NULL
     $idEquipo = $_POST["equipo"] ?: null;
@@ -61,6 +62,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     <?php endif; ?>
 
     <form method="post" class="formulario">
+        <input type="hidden" name="csrf" value="<?= tokenCsrf() ?>">
         <div class="campo">
             <label>Nombre</label>
             <input type="text" name="nombre" required>

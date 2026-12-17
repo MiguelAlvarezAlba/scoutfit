@@ -8,6 +8,7 @@ $id = $_GET["id"];
 $mensaje = "";
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    comprobarCsrf();
     $stmt = $conexion->prepare(
         "UPDATE equipos SET
             nombre = ?, ciudad = ?, division = ?, presupuesto = ?,
@@ -64,6 +65,7 @@ function sel($valor, $actual) {
     <?php endif; ?>
 
     <form method="post" class="formulario">
+       <input type="hidden" name="csrf" value="<?= tokenCsrf() ?>">
         <div class="campo">
             <label>Nombre</label>
             <input type="text" name="nombre" value="<?= htmlspecialchars($equipo["nombre"]) ?>" required>

@@ -15,6 +15,7 @@ $mapaPosiciones = [
 $mensaje = "";
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    comprobarCsrf();
     $idEquipoApi   = $_POST["team_api"];          // id del equipo EN LA API (ej. 531)
     $idEquipoLocal = $_POST["equipo"] ?: null;    // id del equipo EN TU BD
 
@@ -76,6 +77,7 @@ $listaEquipos = $conexion->query("SELECT id_equipo, nombre FROM equipos ORDER BY
     <?php if ($mensaje): ?><p><?= $mensaje ?></p><?php endif; ?>
 
     <form method="post">
+        <input type="hidden" name="csrf" value="<?= tokenCsrf() ?>">
         <label>ID del equipo en la API (ej. 531 = Athletic)</label>
         <input type="number" name="team_api" required>
 

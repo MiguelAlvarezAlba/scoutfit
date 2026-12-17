@@ -13,7 +13,7 @@ $mensaje = "";
 
 // ¿Han enviado el formulario? (POST = guardar cambios -> UPDATE)
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
-
+    comprobarCsrf();
     $idEquipo = $_POST["equipo"] ?: null;
 
     $stmt = $conexion->prepare(
@@ -73,6 +73,7 @@ if (!$jugador) {
     <?php endif; ?>
 
     <form method="post" class="formulario">
+        <input type="hidden" name="csrf" value="<?= tokenCsrf() ?>">
         <div class="campo">
             <label>Nombre</label>
             <input type="text" name="nombre" value="<?= $jugador["nombre"] ?>" required>

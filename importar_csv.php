@@ -38,6 +38,7 @@ function numero($texto) {
 }
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    comprobarCsrf();
     $idEquipo  = $_POST["equipo"] ?: null;   // vacío = agente libre
     $extension = strtolower(pathinfo($_FILES["archivo"]["name"], PATHINFO_EXTENSION));
 
@@ -146,6 +147,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     <?php endif; ?>
 
     <form method="post" enctype="multipart/form-data" class="formulario" style="max-width: 400px; grid-template-columns: 1fr;">
+        <input type="hidden" name="csrf" value="<?= tokenCsrf() ?>">
         <div class="campo">
             <label>Archivo CSV</label>
             <input type="file" name="archivo" accept=".csv" required>

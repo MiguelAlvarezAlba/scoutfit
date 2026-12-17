@@ -8,6 +8,7 @@ $idClub = $_SESSION["id_club"];
 
 // Acciones del formulario: alta, baja o cambio de rol.
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    comprobarCsrf();
     $accion = $_POST["accion"];
 
     if ($accion == "alta") {
@@ -77,13 +78,16 @@ $usuarios = $stmt->get_result();
             <td><?= htmlspecialchars($u["rol"]) ?></td>
             <td>
                 <?php if ($u["id_usuario"] != $_SESSION["usuario_id"]): ?>
+                    
                     <form method="post" style="display:inline">
+                        <input type="hidden" name="csrf" value="<?= tokenCsrf() ?>">
                         <input type="hidden" name="accion" value="rol">
                         <input type="hidden" name="id_usuario" value="<?= $u["id_usuario"] ?>">
                         <input type="hidden" name="rol" value="<?= $u["rol"] == "admin" ? "ojeador" : "admin" ?>">
                         <button type="submit">Hacer <?= $u["rol"] == "admin" ? "ojeador" : "admin" ?></button>
                     </form>
                     <form method="post" style="display:inline" onsubmit="return confirm('¿Seguro que quieres borrar este usuario?')">
+                        <input type="hidden" name="csrf" value="<?= tokenCsrf() ?>">
                         <input type="hidden" name="accion" value="baja">
                         <input type="hidden" name="id_usuario" value="<?= $u["id_usuario"] ?>">
                         <button type="submit">Borrar</button>
@@ -97,6 +101,7 @@ $usuarios = $stmt->get_result();
 </table>
     <h2>Dar de alta</h2>
     <form method="post" class="formulario" style="max-width: 400px; grid-template-columns: 1fr;">
+        <input type="hidden" name="csrf" value="<?= tokenCsrf() ?>">
         <input type="hidden" name="accion" value="alta">
         <div class="campo">
             <label>Email</label>

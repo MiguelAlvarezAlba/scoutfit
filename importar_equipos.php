@@ -16,6 +16,7 @@ require "includes/api_config.php";
 $mensaje = "";
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    comprobarCsrf();
     $idLiga   = $_POST["liga"];
     $division = $ligas[$idLiga][1];
 
@@ -72,6 +73,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     <?php if ($mensaje): ?><p><?= $mensaje ?></p><?php endif; ?>
 
     <form method="post">
+        <input type="hidden" name="csrf" value="<?= tokenCsrf() ?>">
         <label>Liga:</label>
         <select name="liga" required>
             <?php foreach ($ligas as $idLiga => $info): ?>
