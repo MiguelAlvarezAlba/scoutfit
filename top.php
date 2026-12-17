@@ -23,12 +23,16 @@ if (isset($_GET["equipo"]) && $_GET["equipo"] != "") {
     $equipo = $stmt->get_result()->fetch_assoc();
 
     // 2. Cargar TODOS los jugadores (con su edad)
-    $jugadores = $conexion->query(
+        $stmt = $conexion->prepare(
         "SELECT j.*, TIMESTAMPDIFF(YEAR, j.fecha_nac, CURDATE()) AS edad,
                 IFNULL(e.nombre, 'Agente libre') AS equipo_actual
          FROM jugadores j
-         LEFT JOIN equipos e ON j.id_equipo = e.id_equipo"
+         LEFT JOIN equipos e ON j.id_equipo = e.id_equipo
+         WHERE j.id_equipo IS NULL OR j.id_equipo <> ?"
     );
+    $stmt->bind_param("i", $idE);
+    $stmt->execute();
+    $jugadores = $stmt->get_result();
 
     // 3. Pasar cada jugador por el motor y guardar su fit
     while ($j = $jugadores->fetch_assoc()) {

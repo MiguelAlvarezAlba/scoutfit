@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ScoutFit · Saber si un fichaje encaja antes de firmarlo</title>
+<meta name="description" content="ScoutFit calcula en un porcentaje si un jugador encaja en tu club por estilo, presupuesto, edad y valores, y te explica por qué. Pensado para clubes sin departamento de datos.">
+<style>
+    :root {
+        --fondo: #10141d;
+        --panel: #1a2030;
+        --panel2: #202738;
+        --borde: #2a3247;
+        --texto: #e8e8e8;
+        --gris: #9aa3b2;
+        --verde: #00913e;
+        --verde-claro: #2dd486;
+    }
+    * { box-sizing: border-box; }
+    body {
+        margin: 0;
+        background: var(--fondo);
+        color: var(--texto);
+        font-family: system-ui, sans-serif;
+        line-height: 1.6;
+    }
+    .contenedor { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+    a { color: var(--verde-claro); }
+
+    /* Cabecera */
+    header { border-bottom: 1px solid var(--borde); }
+    header .contenedor { display: flex; justify-content: space-between; align-items: center; padding-top: 16px; padding-bottom: 16px; }
+    .logo { font-weight: 700; font-size: 20px; color: var(--verde-claro); text-decoration: none; }
+    .boton {
+        display: inline-block;
+        background: var(--verde);
+        color: var(--fondo);
+        font-weight: 700;
+        padding: 12px 22px;
+        border-radius: 8px;
+        text-decoration: none;
+    }
+    .boton:hover { background: var(--verde-claro); }
+    .boton.secundario { background: transparent; color: var(--verde-claro); border: 1px solid var(--verde-claro); }
+
+    /* Portada */
+    .hero { padding: 72px 0 56px; }
+    .hero h1 { font-size: 44px; line-height: 1.15; margin: 0 0 18px; max-width: 760px; }
+    .hero h1 span { color: var(--verde-claro); }
+    .hero p { font-size: 19px; color: var(--gris); max-width: 680px; margin: 0 0 28px; }
+    .hero .acciones { display: flex; gap: 12px; flex-wrap: wrap; }
+
+    section { padding: 56px 0; }
+    h2 { font-size: 30px; margin: 0 0 10px; }
+    .intro { color: var(--gris); max-width: 700px; margin: 0 0 32px; }
+
+    /* Tarjetas */
+    .rejilla { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
+    .tarjeta { background: var(--panel); border: 1px solid var(--borde); border-radius: 12px; padding: 22px; }
+    .tarjeta h3 { margin: 0 0 8px; font-size: 18px; color: var(--verde-claro); }
+    .tarjeta p { margin: 0; color: var(--gris); }
+
+    /* Las 5 dimensiones */
+    .dimensiones { display: grid; gap: 10px; max-width: 760px; }
+    .dimension { display: grid; grid-template-columns: 190px 1fr 48px; align-items: center; gap: 14px; }
+    .barra { height: 12px; background: var(--panel2); border-radius: 6px; overflow: hidden; }
+    .barra div { height: 100%; background: var(--verde); border-radius: 6px; }
+    .peso { text-align: right; font-weight: 700; color: var(--verde-claro); }
+    .nota { color: var(--gris); font-size: 14px; margin-top: 16px; max-width: 760px; }
+
+    /* Capturas */
+    .capturas { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+    figure { margin: 0; background: var(--panel); border: 1px solid var(--borde); border-radius: 12px; overflow: hidden; }
+    figure img { display: block; width: 100%; height: 220px; object-fit: cover; object-position: top left; background: var(--panel2); }
+    figcaption { padding: 14px 18px; color: var(--gris); font-size: 15px; }
+
+    /* Pasos */
+    ol.pasos { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; counter-reset: paso; }
+    ol.pasos li { background: var(--panel); border: 1px solid var(--borde); border-radius: 12px; padding: 22px; counter-increment: paso; }
+    ol.pasos li::before { content: counter(paso); display: inline-block; width: 32px; height: 32px; line-height: 32px; text-align: center; border-radius: 50%; background: var(--verde); color: var(--fondo); font-weight: 700; margin-bottom: 10px; }
+    ol.pasos strong { display: block; margin-bottom: 4px; }
+    ol.pasos span { color: var(--gris); }
+
+    /* Contacto */
+    .contacto { background: var(--panel); border: 1px solid var(--borde); border-radius: 16px; padding: 40px; text-align: center; }
+    .contacto p { color: var(--gris); max-width: 600px; margin: 0 auto 24px; }
+
+    footer { border-top: 1px solid var(--borde); padding: 24px 0; color: var(--gris); font-size: 14px; }
+    footer .contenedor { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+
+    @media (max-width: 600px) {
+        .hero h1 { font-size: 32px; }
+        .dimension { grid-template-columns: 1fr 48px; }
+        .dimension .barra { grid-column: 1 / -1; grid-row: 2; }
+    }
+</style>
+</head>
+<body>
+
+<header>
+    <div class="contenedor">
+        <a href="#" class="logo">⚽ ScoutFit</a>
+        <a href="#contacto" class="boton">Pide una demo</a>
+    </div>
+</header>
+
+<main>
+    <div class="contenedor hero">
+        <h1>Antes de fichar, <span>sabe si el jugador encaja</span> en tu club.</h1>
+        <p>ScoutFit te da en un porcentaje cuánto encaja un jugador con tu estilo de juego, tu presupuesto, tu proyecto y tu vestuario, y te explica por qué. Data scouting para clubes que no tienen departamento de datos.</p>
+        <div class="acciones">
+            <a href="#contacto" class="boton">Probarlo gratis un mes</a>
+            <a href="#como-funciona" class="boton secundario">Ver cómo funciona</a>
+        </div>
+    </div>
+
+    <section>
+        <div class="contenedor">
+            <h2>Un buen jugador puede ser un mal fichaje</h2>
+            <p class="intro">Los grandes clubes analizan cada fichaje con datos. En la mayoría de clubes modestos se decide por intuición, y el error se paga toda la temporada.</p>
+            <div class="rejilla">
+                <div class="tarjeta">
+                    <h3>No encaja en el estilo</h3>
+                    <p>Un central brillante en un equipo de contraataque puede sufrir en uno que presiona arriba.</p>
+                </div>
+                <div class="tarjeta">
+                    <h3>Se come el presupuesto</h3>
+                    <p>Si un solo fichaje se lleva casi todo lo disponible, el resto de la plantilla lo nota.</p>
+                </div>
+                <div class="tarjeta">
+                    <h3>No cuadra con el proyecto</h3>
+                    <p>Un veterano en un club de cantera, o un chaval de 18 años donde se pide experiencia.</p>
+                </div>
+                <div class="tarjeta">
+                    <h3>Choca con el vestuario</h3>
+                    <p>El liderazgo, la disciplina y el compromiso pesan distinto en cada club.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="como-funciona">
+        <div class="contenedor">
+            <h2>Cómo calcula el encaje</h2>
+            <p class="intro">Cada club define su perfil una vez: división, presupuesto, estilo de juego, objetivo, política de edad y carácter. ScoutFit cruza ese perfil con cada jugador en cinco dimensiones y da un <strong>Fit Score de 0 a 100&nbsp;%</strong> con un veredicto claro.</p>
+            <div class="dimensiones">
+                <div class="dimension"><span>Encaje deportivo</span><div class="barra"><div style="width:100%"></div></div><span class="peso">30&nbsp;%</span></div>
+                <div class="dimension"><span>Encaje económico</span><div class="barra"><div style="width:66%"></div></div><span class="peso">20&nbsp;%</span></div>
+                <div class="dimension"><span>Proyecto y edad</span><div class="barra"><div style="width:66%"></div></div><span class="peso">20&nbsp;%</span></div>
+                <div class="dimension"><span>Valores y cultura</span><div class="barra"><div style="width:50%"></div></div><span class="peso">15&nbsp;%</span></div>
+                <div class="dimension"><span>Nivel</span><div class="barra"><div style="width:50%"></div></div><span class="peso">15&nbsp;%</span></div>
+            </div>
+            <p class="nota">Si una operación es inviable económicamente, ScoutFit la veta aunque el jugador sea muy bueno. Y para cada club genera un ranking con los jugadores que mejor encajan.</p>
+        </div>
+    </section>
+
+    <section>
+        <div class="contenedor">
+            <h2>Así se ve</h2>
+            <p class="intro">Capturas de la demo, con equipos y jugadores inventados.</p>
+            <div class="capturas">
+                <figure>
+                    <img src="img/compatibilidad.jpg" alt="Resultado de compatibilidad entre un jugador y un club, con el porcentaje y el desglose">
+                    <figcaption>Fit Score de un jugador con tu club, con el desglose de cada dimensión.</figcaption>
+                </figure>
+                <figure>
+                    <img src="img/ficha.jpg" alt="Ficha de un jugador con su radar de personalidad y su trayectoria">
+                    <figcaption>Ficha del jugador: datos, radar de personalidad y trayectoria.</figcaption>
+                </figure>
+                <figure>
+                    <img src="img/ranking.jpg" alt="Ranking de los jugadores que mejor encajan en un club">
+                    <figcaption>Ranking de los fichajes que mejor encajan en tu club.</figcaption>
+                </figure>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="contenedor">
+            <h2>Pensado para clubes modestos</h2>
+            <p class="intro">Para secretarías técnicas y cuerpos técnicos de Primera RFEF, Segunda RFEF, Tercera RFEF y categoría regional.</p>
+            <div class="rejilla">
+                <div class="tarjeta">
+                    <h3>Tu cuenta, tus datos</h3>
+                    <p>Cada club tiene su propio espacio. Nadie más ve tus jugadores ni tus valoraciones.</p>
+                </div>
+                <div class="tarjeta">
+                    <h3>Para todo el staff</h3>
+                    <p>Usuarios para el director deportivo y los ojeadores, cada uno con sus permisos.</p>
+                </div>
+                <div class="tarjeta">
+                    <h3>Empiezas en minutos</h3>
+                    <p>Sube tu plantilla desde un Excel en CSV y define el perfil del club una sola vez.</p>
+                </div>
+                <div class="tarjeta">
+                    <h3>Desde el navegador</h3>
+                    <p>Sin instalar nada: entras con tu usuario desde cualquier ordenador.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="contenedor">
+            <h2>Cómo empezar</h2>
+            <p class="intro">Una prueba gratis de un mes, justo para el mercado de invierno.</p>
+            <ol class="pasos">
+                <li><strong>Demo de 10 minutos</strong><span>Te enseño ScoutFit con datos de ejemplo.</span></li>
+                <li><strong>Damos de alta tu club</strong><span>Creamos tu cuenta y subimos tu plantilla.</span></li>
+                <li><strong>Un mes de prueba gratis</strong><span>Lo usáis en el mercado real, con soporte directo.</span></li>
+                <li><strong>Decides tú</strong><span>Si os sirve, seguís con una cuota mensual. Si no, sin compromiso.</span></li>
+            </ol>
+        </div>
+    </section>
+
+    <section id="contacto">
+        <div class="contenedor">
+            <div class="contacto">
+                <h2>¿Lo vemos en 10 minutos?</h2>
+                <p>Escríbeme y te enseño ScoutFit con un caso real de tu categoría. Sin compromiso.</p>
+                <a class="boton" href="mailto:miguelalvarezalba@gmail.com?subject=Demo%20de%20ScoutFit">Pedir una demo</a>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="contenedor">
+        <span>© 2026 Miguel Álvarez Alba · ScoutFit</span>
+        <span><a href="privacidad.html">Política de privacidad</a></span>
+    </div>
+</footer>
+
+</body>
+</html>
