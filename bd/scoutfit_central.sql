@@ -69,3 +69,14 @@ CREATE TABLE IF NOT EXISTS `usuarios` (
 -- Club Demo: usa la base de datos scoutfit_demo (bd/demo_club.sql)
 INSERT IGNORE INTO clubes (id_club, nombre, bd_nombre, activo) VALUES (1, 'Club Demo', 'scoutfit_demo', 1);
 INSERT IGNORE INTO usuarios (id_club, email, password, rol) VALUES (1, 'demo@scoutfit.es', '$2y$10$k.CX5p6jaz/QfIm9REoTkuHVNzkLp0EDP0cNdGwTQ071bMU5mHPYG', 'admin');
+
+-- Intentos de login fallidos (para bloquear tras demasiados fallos)
+CREATE TABLE IF NOT EXISTS intentos_login (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  email VARCHAR(150) NOT NULL,
+  ip VARCHAR(45) NOT NULL,
+  fecha DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  INDEX (email),
+  INDEX (ip),
+  INDEX (fecha)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
