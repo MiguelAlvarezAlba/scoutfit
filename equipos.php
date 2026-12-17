@@ -45,6 +45,9 @@ function cabecera($col, $texto) {
 <body>
     <?php require "includes/menu.php"; ?>
     <h1>Equipos</h1>
+    <?php if (($_SESSION["usuario_rol"] ?? "") == "admin"): ?>
+    <p><a href="equipo_nuevo.php">Crear nuevo equipo</a></p>
+<?php endif; ?>
 
     <form method="get">
         <input type="text" name="buscar" placeholder="Buscar equipo..."
