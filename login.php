@@ -69,7 +69,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         <button type="submit">Entrar</button>
     </form>
 
-    <p>¿No tienes cuenta? Pídesela al administrador de tu club.</p>
+    <p>¿No tienes cuenta o has olvidado tu contraseña? Pídesela al administrador de tu club.</p>
 
     <script>
         // Cambia el campo de contraseña entre oculto (password) y visible (text)

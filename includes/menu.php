@@ -21,7 +21,7 @@ if (session_status() === PHP_SESSION_NONE) {
     <?php endif; ?>
 
     <?php if (isset($_SESSION["usuario_id"])): ?>
-        <a href="logout.php">Salir (<?= htmlspecialchars($_SESSION["usuario_email"]) ?>)</a>
+        <a href="perfil.php">👤 Mi perfil</a>
     <?php else: ?>
         <a href="login.php">Entrar</a>
     <?php endif; ?>

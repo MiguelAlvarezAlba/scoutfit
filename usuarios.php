@@ -28,6 +28,21 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             $mensaje = "⚠️ Ese email ya está registrado.";
         }
 
+    } elseif ($accion == "clave") {
+        // El admin pone una contraseña nueva a un usuario de SU club (si la ha olvidado)
+        $idUsuario = $_POST["id_usuario"];
+        $nueva     = $_POST["nueva"];
+
+        if (strlen($nueva) < 8) {
+            $mensaje = "⚠️ La contraseña debe tener al menos 8 caracteres.";
+        } else {
+            $hash = password_hash($nueva, PASSWORD_DEFAULT);
+            $stmt = $central->prepare("UPDATE usuarios SET password = ? WHERE id_usuario = ? AND id_club = ?");
+            $stmt->bind_param("sii", $hash, $idUsuario, $idClub);
+            $stmt->execute();
+            $mensaje = "✅ Contraseña cambiada. Pásasela al usuario y dile que la cambie en «Mi perfil».";
+        }
+
     } elseif ($accion == "baja" || $accion == "rol") {
         $idUsuario = $_POST["id_usuario"];
 
@@ -85,6 +100,13 @@ $usuarios = $stmt->get_result();
                         <input type="hidden" name="id_usuario" value="<?= $u["id_usuario"] ?>">
                         <input type="hidden" name="rol" value="<?= $u["rol"] == "admin" ? "ojeador" : "admin" ?>">
                         <button type="submit">Hacer <?= $u["rol"] == "admin" ? "ojeador" : "admin" ?></button>
+                    </form>
+                    <form method="post" style="display:inline">
+                        <input type="hidden" name="csrf" value="<?= tokenCsrf() ?>">
+                        <input type="hidden" name="accion" value="clave">
+                        <input type="hidden" name="id_usuario" value="<?= $u["id_usuario"] ?>">
+                        <input type="text" name="nueva" placeholder="Nueva contraseña" required minlength="8">
+                        <button type="submit">Poner contraseña</button>
                     </form>
                     <form method="post" style="display:inline" onsubmit="return confirm('¿Seguro que quieres borrar este usuario?')">
                         <input type="hidden" name="csrf" value="<?= tokenCsrf() ?>">
