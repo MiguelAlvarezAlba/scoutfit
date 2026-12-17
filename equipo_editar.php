@@ -2,7 +2,7 @@
 require_once "includes/sesion.php";
 requerirLogin();
 require "includes/conexion.php";
-
+ 
 $id = $_GET["id"];
 
 $mensaje = "";
@@ -147,6 +147,9 @@ function sel($valor, $actual) {
         <button type="submit">Guardar cambios</button>
     </form>
     <h2>Plantilla</h2>
+     
+<a href="jugador_nuevo.php?equipo=<?= $id ?>">➕ Añadir jugador</a>
+
 <?php while ($j = $plantilla->fetch_assoc()): ?>
     <div class="fila-plantilla">
         <?= htmlspecialchars($j["nombre"]) ?> · <?= htmlspecialchars($j["posicion"]) ?>

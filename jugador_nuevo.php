@@ -4,6 +4,8 @@ require_once "includes/sesion.php";
 require_once "includes/roles.php";
 requerirLogin();
 
+$equipoElegido = $_GET["equipo"] ?? "";
+
 // Equipos para el desplegable
 $listaEquipos = $conexion->query("SELECT id_equipo, nombre FROM equipos ORDER BY nombre");
 
@@ -121,7 +123,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             <select name="equipo">
                 <option value="">Agente libre</option>
                 <?php while ($e = $listaEquipos->fetch_assoc()): ?>
-                <option value="<?= $e["id_equipo"] ?>"><?= $e["nombre"] ?></option>
+                
+<option value="<?= $e["id_equipo"] ?>" <?= $e["id_equipo"] == $equipoElegido ? "selected" : "" ?>><?= $e["nombre"] ?></option>
                 <?php endwhile; ?>
             </select>
         </div>
