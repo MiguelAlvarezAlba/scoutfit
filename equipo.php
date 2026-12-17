@@ -63,8 +63,9 @@ $iniciales = mb_substr($partes[0], 0, 1) . (isset($partes[1]) ? mb_substr($parte
         <div class="acciones-ficha">    
         <a href="equipos.php">← Volver al listado</a>
         <?php if (estaLogueado()): ?>
-        <a href="equipo_editar.php?id=<?= $equipo["id_equipo"] ?>">✏️ Editar</a>
+        
        <?php if ($_SESSION["usuario_rol"] == "admin"): ?>
+        <a href="equipo_editar.php?id=<?= $equipo["id_equipo"] ?>">✏️ Editar</a>
         <form action="borrar_equipo.php" method="POST" onsubmit="return confirm('¿Seguro que quieres borrar este equipo?');">
             
             <input type="hidden" name="id" value="<?= $equipo["id_equipo"] ?>">

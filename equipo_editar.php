@@ -1,6 +1,6 @@
 <?php
 require_once "includes/sesion.php";
-requerirLogin();
+requerirAdmin();
 require "includes/conexion.php";
  
 $id = $_GET["id"];
