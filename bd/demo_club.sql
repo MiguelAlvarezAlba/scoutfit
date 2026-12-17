@@ -1,0 +1,391 @@
+-- ScoutFit: base de datos DEMO con equipos y jugadores INVENTADOS.
+-- Ningún nombre corresponde a personas reales. Uso: ver instrucciones en el chat.
+CREATE DATABASE IF NOT EXISTS `scoutfit_demo` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE `scoutfit_demo`;
+-- MariaDB dump 10.19  Distrib 10.4.32-MariaDB, for Win64 (AMD64)
+--
+-- Estructura de un club ScoutFit
+-- ------------------------------------------------------
+-- Server version	10.4.32-MariaDB
+
+/*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
+/*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
+/*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
+/*!40101 SET NAMES utf8mb4 */;
+/*!40103 SET @OLD_TIME_ZONE=@@TIME_ZONE */;
+/*!40103 SET TIME_ZONE='+00:00' */;
+/*!40014 SET @OLD_UNIQUE_CHECKS=@@UNIQUE_CHECKS, UNIQUE_CHECKS=0 */;
+/*!40014 SET @OLD_FOREIGN_KEY_CHECKS=@@FOREIGN_KEY_CHECKS, FOREIGN_KEY_CHECKS=0 */;
+/*!40101 SET @OLD_SQL_MODE=@@SQL_MODE, SQL_MODE='NO_AUTO_VALUE_ON_ZERO' */;
+/*!40111 SET @OLD_SQL_NOTES=@@SQL_NOTES, SQL_NOTES=0 */;
+
+--
+-- Table structure for table `equipos`
+--
+
+DROP TABLE IF EXISTS `equipos`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `equipos` (
+  `id_equipo` int(11) NOT NULL AUTO_INCREMENT,
+  `nombre` varchar(100) NOT NULL,
+  `ciudad` varchar(100) NOT NULL,
+  `division` varchar(50) DEFAULT NULL,
+  `presupuesto` decimal(12,2) DEFAULT NULL,
+  `estilo_juego` varchar(50) DEFAULT NULL,
+  `objetivo` varchar(50) DEFAULT NULL,
+  `politica_edad` varchar(50) DEFAULT NULL,
+  `caracter` varchar(20) DEFAULT NULL,
+  `valores` text DEFAULT NULL,
+  `posicion_buscada` varchar(30) DEFAULT 'cualquiera',
+  PRIMARY KEY (`id_equipo`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Table structure for table `jugadores`
+--
+
+DROP TABLE IF EXISTS `jugadores`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `jugadores` (
+  `id_jugador` int(11) NOT NULL AUTO_INCREMENT,
+  `id_equipo` int(11) DEFAULT NULL,
+  `nombre` varchar(100) NOT NULL,
+  `fecha_nac` date DEFAULT NULL,
+  `nacionalidad` varchar(50) DEFAULT NULL,
+  `posicion` varchar(30) DEFAULT NULL,
+  `rol` varchar(50) DEFAULT NULL,
+  `posiciones_sec` varchar(150) DEFAULT NULL,
+  `pie_bueno` varchar(10) DEFAULT NULL,
+  `altura` int(11) DEFAULT NULL,
+  `valor_mercado` decimal(12,2) DEFAULT NULL,
+  `salario` decimal(12,2) DEFAULT NULL,
+  `fin_contrato` date DEFAULT NULL,
+  `estilo` varchar(50) DEFAULT NULL,
+  `liderazgo` tinyint(4) DEFAULT NULL,
+  `disciplina` tinyint(4) DEFAULT NULL,
+  `compromiso` tinyint(4) DEFAULT NULL,
+  PRIMARY KEY (`id_jugador`),
+  KEY `id_equipo` (`id_equipo`),
+  CONSTRAINT `jugadores_ibfk_1` FOREIGN KEY (`id_equipo`) REFERENCES `equipos` (`id_equipo`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Table structure for table `stats_jugador`
+--
+
+DROP TABLE IF EXISTS `stats_jugador`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `stats_jugador` (
+  `id_stat` int(11) NOT NULL AUTO_INCREMENT,
+  `id_jugador` int(11) DEFAULT NULL,
+  `temporada` varchar(10) DEFAULT NULL,
+  `club` varchar(100) DEFAULT NULL,
+  `partidos` int(11) DEFAULT NULL,
+  `minutos` int(11) DEFAULT NULL,
+  `goles` int(11) DEFAULT NULL,
+  `asistencias` int(11) DEFAULT NULL,
+  `nota_media` decimal(4,2) DEFAULT NULL,
+  PRIMARY KEY (`id_stat`),
+  KEY `id_jugador` (`id_jugador`),
+  CONSTRAINT `stats_jugador_ibfk_1` FOREIGN KEY (`id_jugador`) REFERENCES `jugadores` (`id_jugador`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+/*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
+
+/*!40101 SET SQL_MODE=@OLD_SQL_MODE */;
+/*!40014 SET FOREIGN_KEY_CHECKS=@OLD_FOREIGN_KEY_CHECKS */;
+/*!40014 SET UNIQUE_CHECKS=@OLD_UNIQUE_CHECKS */;
+/*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
+/*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
+/*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
+/*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
+
+-- Dump completed
+
+SET NAMES utf8mb4;
+SET FOREIGN_KEY_CHECKS=0;
+INSERT INTO equipos (id_equipo, nombre, ciudad, division, presupuesto, estilo_juego, objetivo, politica_edad, caracter, valores, posicion_buscada) VALUES
+(1, 'CD Ribera del Tajo', 'Talavera', 'Primera RFEF', 4500000, 'presion alta', 'ascender', 'cantera', 'ambicioso', 'Cantera, esfuerzo y presión', 'Centrocampista'),
+(2, 'UD Sierra Norte', 'Segovia', 'Primera RFEF', 3200000, 'contraataque', 'permanencia', 'veteranos', 'competitivo', 'Orden, solidez y experiencia', 'Delantero'),
+(3, 'Atlético Vega Alta', 'Murcia', 'Segunda', 9000000, 'posesion', 'europa', 'mixta', 'equilibrado', 'Buen trato del balón', 'Defensa'),
+(4, 'Racing Costa Brava', 'Girona', 'Segunda', 11000000, 'directo', 'ascender', 'mixta', 'competitivo', 'Intensidad y juego aéreo', 'Delantero'),
+(5, 'SD Valle del Ebro', 'Logroño', 'Primera RFEF', 2800000, 'posesion', 'media tabla', 'cantera', 'familiar', 'Club familiar, apuesta por la cantera', 'Portero'),
+(6, 'CF Puerto Azul', 'Almería', 'Primera', 25000000, 'presion alta', 'europa', 'mixta', 'ambicioso', 'Ambición y ritmo alto', 'cualquiera');
+INSERT INTO jugadores (id_jugador, id_equipo, nombre, fecha_nac, nacionalidad, posicion, rol, posiciones_sec, pie_bueno, altura, valor_mercado, salario, fin_contrato, estilo, liderazgo, disciplina, compromiso) VALUES
+(1, 1, 'Yeray Bravo', '2006-06-17', 'Colombia', 'Portero', 'Portero-líbero', NULL, 'derecho', 186, 520000.00, 65000.00, '2026-06-30', 'posesion', 4, 4, 6),
+(2, 1, 'Andrés Calvo', '2006-08-01', 'España', 'Portero', 'Portero-líbero', NULL, 'derecho', 186, 450000.00, 58000.00, '2027-06-30', 'presion alta', 4, 7, 6),
+(3, 1, 'Eric Vega', '1995-03-21', 'Argentina', 'Defensa', 'Lateral', NULL, 'izquierdo', 190, 390000.00, 47000.00, '2026-06-30', 'directo', 4, 9, 8),
+(4, 1, 'Pau Navarro', '1994-07-17', 'Francia', 'Defensa', 'Central que sale jugando', 'Lateral derecho', 'derecho', 184, 170000.00, 19000.00, '2028-06-30', 'posesion', 9, 10, 5),
+(5, 1, 'Jorge Marín', '1994-04-28', 'España', 'Defensa', 'Lateral ofensivo', 'Pivote', 'derecho', 189, 480000.00, 59000.00, '2028-06-30', 'directo', 9, 9, 5),
+(6, 1, 'Pau Carmona', '2000-05-01', 'España', 'Defensa', 'Central que sale jugando', 'Lateral izquierdo', 'izquierdo', 182, 110000.00, 14000.00, '2029-06-30', 'directo', 10, 9, 8),
+(7, 1, 'Ander Calvo', '2008-05-11', 'Argentina', 'Centrocampista', 'Mediocentro destructor', 'Interior', 'izquierdo', 190, 270000.00, 37000.00, '2028-06-30', 'posesion', 7, 10, 6),
+(8, 1, 'Álvaro Pastor', '2006-04-24', 'Francia', 'Centrocampista', 'Mezzala (interior)', NULL, 'derecho', 170, 470000.00, 42000.00, '2026-06-30', 'contraataque', 4, 3, 10),
+(9, 1, 'Alejandro Morales', '1991-05-22', 'Portugal', 'Centrocampista', 'Mediocentro destructor', 'Interior', 'derecho', 178, 420000.00, 44000.00, '2026-06-30', 'presion alta', 4, 9, 9),
+(10, 1, 'Joel Iglesias', '2004-03-26', 'Portugal', 'Centrocampista', 'Todoterreno', 'Mediapunta', 'izquierdo', 181, 760000.00, 92000.00, '2029-06-30', 'posesion', 4, 9, 4),
+(11, 1, 'Ander Nieto', '2008-06-21', 'España', 'Delantero', 'Falso 9', 'Mediapunta', 'izquierdo', 168, 220000.00, 29000.00, '2026-06-30', 'presion alta', 4, 10, 7),
+(12, 1, 'Óscar Ortega', '2004-03-19', 'Portugal', 'Delantero', 'Delantero centro', NULL, 'derecho', 182, 530000.00, 58000.00, '2027-06-30', 'contraataque', 3, 3, 7),
+(13, 1, 'Pau Morales', '2003-08-23', 'España', 'Delantero', 'Falso 9', 'Extremo izquierdo', 'izquierdo', 174, 670000.00, 55000.00, '2029-06-30', 'presion alta', 9, 9, 10),
+(14, 2, 'Mateo Vidal', '2007-07-10', 'Argentina', 'Portero', 'Portero clásico', NULL, 'izquierdo', 190, 100000.00, 9000.00, '2028-06-30', 'directo', 4, 7, 10),
+(15, 2, 'Lucas Bravo', '2006-04-08', 'Portugal', 'Portero', 'Portero clásico', NULL, 'derecho', 193, 30000.00, 3000.00, '2028-06-30', 'contraataque', 8, 6, 4),
+(16, 2, 'Nicolás Aguado', '2001-09-25', 'España', 'Defensa', 'Central', 'Lateral izquierdo', 'derecho', 186, 410000.00, 39000.00, '2027-06-30', 'directo', 5, 4, 9),
+(17, 2, 'Bruno Gallego', '2008-06-24', 'Francia', 'Defensa', 'Central', 'Lateral izquierdo', 'derecho', 184, 310000.00, 39000.00, '2026-06-30', 'contraataque', 7, 7, 4),
+(18, 2, 'Pablo Castro', '2009-07-28', 'España', 'Defensa', 'Central', 'Lateral izquierdo', 'derecho', 168, 350000.00, 47000.00, '2028-06-30', 'posesion', 8, 8, 10),
+(19, 2, 'Raúl Arias', '1995-10-21', 'España', 'Defensa', 'Carrilero', NULL, 'derecho', 178, 260000.00, 32000.00, '2028-06-30', 'presion alta', 9, 7, 10),
+(20, 2, 'Lucas Vidal', '1998-01-24', 'Marruecos', 'Centrocampista', 'Todoterreno', NULL, 'derecho', 190, 500000.00, 71000.00, '2027-06-30', 'directo', 8, 3, 8),
+(21, 2, 'Sergio Rubio', '1999-04-18', 'España', 'Centrocampista', 'Mediocentro destructor', 'Extremo derecho', 'derecho', 187, 90000.00, 13000.00, '2027-06-30', 'posesion', 9, 5, 6),
+(22, 2, 'Iker Cortés', '1996-07-13', 'Portugal', 'Centrocampista', 'Pivote defensivo', 'Interior', 'derecho', 192, 120000.00, 13000.00, '2027-06-30', 'contraataque', 6, 3, 4),
+(23, 2, 'Daniel Cortés', '2001-09-16', 'Portugal', 'Centrocampista', 'Pivote defensivo', 'Extremo derecho', 'derecho', 188, 310000.00, 46000.00, '2027-06-30', 'presion alta', 3, 3, 9),
+(24, 2, 'Andrés Vega', '2002-08-02', 'Colombia', 'Delantero', 'Extremo a pie cambiado', 'Mediapunta', 'derecho', 191, 650000.00, 83000.00, '2027-06-30', 'contraataque', 8, 8, 7),
+(25, 2, 'Diego Garrido', '1995-09-26', 'Uruguay', 'Delantero', 'Delantero centro', 'Extremo izquierdo', 'izquierdo', 177, 200000.00, 27000.00, '2029-06-30', 'posesion', 8, 9, 10),
+(26, 2, 'Javier Navarro', '2008-11-06', 'Portugal', 'Delantero', 'Extremo a pie cambiado', 'Mediapunta', 'derecho', 172, 60000.00, 6000.00, '2027-06-30', 'directo', 9, 5, 8),
+(27, 3, 'Hugo Fuentes', '2006-02-05', 'Uruguay', 'Portero', 'Portero clásico', NULL, 'derecho', 187, 820000.00, 85000.00, '2027-06-30', 'presion alta', 7, 8, 5),
+(28, 3, 'Manuel Marín', '1997-04-24', 'España', 'Portero', 'Portero clásico', NULL, 'derecho', 189, 710000.00, 99000.00, '2028-06-30', 'contraataque', 5, 3, 4),
+(29, 3, 'Eric Herrero', '1993-11-23', 'España', 'Defensa', 'Lateral ofensivo', 'Lateral derecho', 'derecho', 170, 730000.00, 59000.00, '2027-06-30', 'contraataque', 4, 8, 7),
+(30, 3, 'Jorge Carmona', '2006-12-03', 'España', 'Defensa', 'Lateral ofensivo', 'Lateral derecho', 'derecho', 179, 470000.00, 58000.00, '2026-06-30', 'directo', 8, 4, 4),
+(31, 3, 'Bruno Rojas', '2007-08-25', 'Portugal', 'Defensa', 'Lateral ofensivo', 'Lateral izquierdo', 'derecho', 173, 400000.00, 53000.00, '2027-06-30', 'directo', 9, 8, 5),
+(32, 3, 'Joel Cano', '2003-08-08', 'España', 'Defensa', 'Lateral', 'Lateral derecho', 'izquierdo', 181, 1660000.00, 240000.00, '2027-06-30', 'presion alta', 8, 4, 6),
+(33, 3, 'Rubén Aguado', '2001-08-09', 'Colombia', 'Centrocampista', 'Pivote defensivo', 'Extremo derecho', 'derecho', 178, 410000.00, 51000.00, '2027-06-30', 'directo', 9, 9, 4),
+(34, 3, 'Enzo Lorenzo', '1991-12-11', 'España', 'Centrocampista', 'Box-to-box', 'Extremo derecho', 'derecho', 189, 760000.00, 79000.00, '2028-06-30', 'posesion', 9, 5, 4),
+(35, 3, 'Jorge Nieto', '2001-09-23', 'España', 'Centrocampista', 'Pivote defensivo', NULL, 'derecho', 181, 590000.00, 61000.00, '2029-06-30', 'posesion', 7, 8, 4),
+(36, 3, 'Diego Marín', '2003-08-17', 'Colombia', 'Centrocampista', 'Pivote defensivo', NULL, 'derecho', 185, 640000.00, 79000.00, '2026-06-30', 'presion alta', 6, 10, 5),
+(37, 3, 'Yeray Morales', '2004-12-10', 'España', 'Delantero', 'Extremo', 'Mediapunta', 'izquierdo', 189, 300000.00, 33000.00, '2029-06-30', 'posesion', 5, 6, 7),
+(38, 3, 'Aitor Serrano', '1999-06-12', 'Uruguay', 'Delantero', 'Delantero centro', 'Extremo izquierdo', 'derecho', 178, 710000.00, 81000.00, '2028-06-30', 'directo', 8, 7, 10),
+(39, 3, 'Raúl Fuentes', '1995-04-12', 'España', 'Delantero', 'Delantero de presión', 'Segundo punta', 'derecho', 177, 360000.00, 50000.00, '2028-06-30', 'presion alta', 10, 4, 10),
+(40, 4, 'Unai Ortega', '1993-09-20', 'Portugal', 'Portero', 'Portero clásico', NULL, 'izquierdo', 188, 500000.00, 51000.00, '2027-06-30', 'posesion', 6, 3, 7),
+(41, 4, 'Nicolás Carmona', '2002-04-14', 'España', 'Portero', 'Portero-líbero', NULL, 'izquierdo', 186, 1270000.00, 148000.00, '2029-06-30', 'contraataque', 5, 5, 9),
+(42, 4, 'Hugo Gallego', '2005-03-26', 'Colombia', 'Defensa', 'Central contundente', 'Lateral derecho', 'derecho', 189, 1920000.00, 242000.00, '2026-06-30', 'presion alta', 8, 5, 7),
+(43, 4, 'Alejandro Marín', '2004-03-23', 'España', 'Defensa', 'Central contundente', 'Lateral derecho', 'derecho', 181, 310000.00, 29000.00, '2027-06-30', 'posesion', 10, 9, 5),
+(44, 4, 'Manuel Fuentes', '1999-03-23', 'Senegal', 'Defensa', 'Carrilero', 'Lateral izquierdo', 'derecho', 171, 1270000.00, 143000.00, '2026-06-30', 'posesion', 5, 6, 10),
+(45, 4, 'Óscar Carmona', '2007-07-22', 'España', 'Defensa', 'Central contundente', 'Lateral derecho', 'izquierdo', 175, 630000.00, 87000.00, '2027-06-30', 'directo', 10, 8, 9),
+(46, 4, 'Jorge Delgado', '2003-05-21', 'España', 'Centrocampista', 'Mediapunta / Enganche', 'Mediapunta', 'derecho', 187, 1760000.00, 256000.00, '2029-06-30', 'posesion', 8, 5, 4),
+(47, 4, 'Yeray Iglesias', '2004-04-21', 'Uruguay', 'Centrocampista', 'Mediapunta / Enganche', 'Extremo derecho', 'derecho', 168, 1110000.00, 159000.00, '2028-06-30', 'presion alta', 9, 3, 7),
+(48, 4, 'Óscar Santana', '1993-08-09', 'Argentina', 'Centrocampista', 'Box-to-box', NULL, 'derecho', 171, 1130000.00, 129000.00, '2027-06-30', 'presion alta', 4, 10, 7),
+(49, 4, 'Víctor Serrano', '1998-09-27', 'España', 'Centrocampista', 'Mezzala (interior)', NULL, 'derecho', 176, 1880000.00, 258000.00, '2026-06-30', 'directo', 4, 9, 10),
+(50, 4, 'Adrián Castro', '1995-10-16', 'España', 'Delantero', 'Extremo', 'Extremo izquierdo', 'derecho', 172, 760000.00, 69000.00, '2027-06-30', 'posesion', 3, 4, 10),
+(51, 4, 'Jorge Méndez', '1993-02-24', 'España', 'Delantero', 'Falso 9', 'Segundo punta', 'derecho', 177, 1280000.00, 183000.00, '2027-06-30', 'directo', 6, 8, 7),
+(52, 4, 'Jorge Fuentes', '2008-08-08', 'España', 'Delantero', 'Delantero centro', NULL, 'izquierdo', 186, 830000.00, 92000.00, '2026-06-30', 'contraataque', 9, 3, 8),
+(53, 5, 'Carlos Fuentes', '1995-03-10', 'España', 'Portero', 'Portero-líbero', NULL, 'derecho', 195, 100000.00, 12000.00, '2027-06-30', 'presion alta', 6, 4, 8),
+(54, 5, 'Álvaro Méndez', '2004-08-13', 'España', 'Portero', 'Portero clásico', NULL, 'derecho', 189, 480000.00, 65000.00, '2028-06-30', 'presion alta', 8, 4, 6),
+(55, 5, 'Tomás Aguado', '2004-01-07', 'Uruguay', 'Defensa', 'Central', 'Lateral izquierdo', 'izquierdo', 171, 430000.00, 53000.00, '2029-06-30', 'posesion', 6, 10, 4),
+(56, 5, 'Hugo Nieto', '2000-02-06', 'España', 'Defensa', 'Central', 'Lateral derecho', 'derecho', 177, 400000.00, 40000.00, '2026-06-30', 'directo', 3, 8, 5),
+(57, 5, 'Yeray Delgado', '1991-07-15', 'Argentina', 'Defensa', 'Carrilero', 'Lateral derecho', 'derecho', 180, 50000.00, 4000.00, '2028-06-30', 'contraataque', 5, 6, 8),
+(58, 5, 'Adrián Santana', '1999-07-09', 'España', 'Defensa', 'Carrilero', 'Lateral derecho', 'derecho', 170, 580000.00, 73000.00, '2028-06-30', 'directo', 5, 8, 5),
+(59, 5, 'Alejandro Bravo', '1994-09-04', 'Uruguay', 'Centrocampista', 'Mezzala (interior)', 'Extremo derecho', 'derecho', 190, 70000.00, 10000.00, '2026-06-30', 'posesion', 3, 7, 5),
+(60, 5, 'Unai Herrero', '2006-07-08', 'Marruecos', 'Centrocampista', 'Mezzala (interior)', NULL, 'derecho', 189, 320000.00, 39000.00, '2029-06-30', 'presion alta', 5, 10, 8),
+(61, 5, 'Jorge Rubio', '2006-04-22', 'España', 'Centrocampista', 'Mediocentro destructor', NULL, 'derecho', 184, 170000.00, 25000.00, '2029-06-30', 'contraataque', 9, 7, 4),
+(62, 5, 'Sergio Castro', '1995-10-10', 'España', 'Centrocampista', 'Todoterreno', 'Extremo derecho', 'izquierdo', 182, 320000.00, 34000.00, '2026-06-30', 'posesion', 9, 7, 7),
+(63, 5, 'Jorge Vidal', '1995-12-27', 'Senegal', 'Delantero', 'Extremo trabajador', 'Extremo izquierdo', 'derecho', 181, 120000.00, 13000.00, '2029-06-30', 'posesion', 6, 6, 9),
+(64, 5, 'Javier Prieto', '2000-12-25', 'España', 'Delantero', 'Extremo a pie cambiado', 'Mediapunta', 'izquierdo', 173, 590000.00, 56000.00, '2027-06-30', 'contraataque', 7, 9, 9),
+(65, 5, 'Hugo Lozano', '2001-06-28', 'España', 'Delantero', 'Extremo a pie cambiado', 'Segundo punta', 'derecho', 177, 550000.00, 53000.00, '2029-06-30', 'directo', 9, 10, 9),
+(66, 6, 'Yeray Herrero', '2008-10-10', 'Senegal', 'Portero', 'Portero-líbero', NULL, 'derecho', 188, 2280000.00, 310000.00, '2029-06-30', 'presion alta', 8, 9, 8),
+(67, 6, 'Gonzalo Aguado', '2002-01-14', 'Francia', 'Portero', 'Portero-líbero', NULL, 'derecho', 195, 2970000.00, 318000.00, '2027-06-30', 'posesion', 6, 6, 5),
+(68, 6, 'Diego Vega', '1994-10-13', 'España', 'Defensa', 'Lateral ofensivo', NULL, 'derecho', 184, 1550000.00, 212000.00, '2028-06-30', 'posesion', 6, 9, 4),
+(69, 6, 'Gonzalo Peña', '1995-10-12', 'España', 'Defensa', 'Central', NULL, 'derecho', 181, 2000000.00, 299000.00, '2026-06-30', 'presion alta', 5, 10, 9),
+(70, 6, 'Lucas Cortés', '1996-02-21', 'España', 'Defensa', 'Central', 'Lateral izquierdo', 'derecho', 183, 540000.00, 74000.00, '2029-06-30', 'contraataque', 10, 10, 10),
+(71, 6, 'Adrián Arias', '2006-09-26', 'España', 'Defensa', 'Central', 'Pivote', 'izquierdo', 170, 2950000.00, 392000.00, '2027-06-30', 'posesion', 10, 10, 6),
+(72, 6, 'Gonzalo Rojas', '2006-01-14', 'España', 'Centrocampista', 'Organizador en salida (Regista)', 'Mediapunta', 'derecho', 190, 750000.00, 94000.00, '2027-06-30', 'contraataque', 7, 7, 10),
+(73, 6, 'Daniel Benítez', '1996-02-23', 'Colombia', 'Centrocampista', 'Mezzala (interior)', 'Extremo derecho', 'derecho', 181, 870000.00, 126000.00, '2026-06-30', 'directo', 7, 6, 9),
+(74, 6, 'Pau Arias', '1993-03-17', 'España', 'Centrocampista', 'Box-to-box', 'Extremo derecho', 'derecho', 176, 1400000.00, 115000.00, '2029-06-30', 'directo', 5, 8, 10),
+(75, 6, 'Diego Pascual', '1993-05-09', 'Marruecos', 'Centrocampista', 'Organizador en salida (Regista)', NULL, 'derecho', 168, 1110000.00, 157000.00, '2027-06-30', 'directo', 9, 10, 8),
+(76, 6, 'Tomás Fuentes', '1997-11-04', 'España', 'Delantero', 'Killer (rematador)', 'Segundo punta', 'derecho', 192, 2930000.00, 413000.00, '2028-06-30', 'posesion', 8, 9, 9),
+(77, 6, 'Adrián Vidal', '1998-05-26', 'Portugal', 'Delantero', 'Killer (rematador)', NULL, 'derecho', 169, 2750000.00, 289000.00, '2028-06-30', 'presion alta', 9, 7, 7),
+(78, 6, 'Unai Molina', '2000-12-09', 'Marruecos', 'Delantero', 'Extremo trabajador', 'Segundo punta', 'derecho', 175, 450000.00, 43000.00, '2026-06-30', 'posesion', 7, 5, 4),
+(79, NULL, 'Mario Fuentes', '1996-04-04', 'Senegal', 'Portero', 'Portero-líbero', NULL, 'derecho', 195, 210000.00, 18000.00, '2026-06-30', 'directo', 3, 7, 7),
+(80, NULL, 'Samuel Iglesias', '1998-09-22', 'España', 'Defensa', 'Carrilero', 'Lateral derecho', 'izquierdo', 181, 430000.00, 48000.00, '2026-06-30', 'posesion', 4, 10, 8),
+(81, NULL, 'Javier Morales', '1996-08-15', 'España', 'Defensa', 'Central que sale jugando', 'Lateral izquierdo', 'izquierdo', 177, 190000.00, 17000.00, '2026-06-30', 'contraataque', 6, 8, 5),
+(82, NULL, 'Mario Martín', '2000-01-04', 'España', 'Defensa', 'Lateral ofensivo', NULL, 'derecho', 180, 130000.00, 14000.00, '2027-06-30', 'contraataque', 6, 8, 6),
+(83, NULL, 'Óscar Arias', '2007-05-18', 'Portugal', 'Centrocampista', 'Organizador en salida (Regista)', 'Mediapunta', 'derecho', 190, 170000.00, 23000.00, '2026-06-30', 'contraataque', 6, 7, 9),
+(84, NULL, 'Unai Vega', '2006-07-09', 'Argentina', 'Centrocampista', 'Pivote defensivo', 'Mediapunta', 'derecho', 174, 180000.00, 20000.00, '2027-06-30', 'posesion', 8, 6, 9),
+(85, NULL, 'Iván Soler', '2001-08-21', 'Colombia', 'Centrocampista', 'Mediapunta / Enganche', NULL, 'derecho', 176, 470000.00, 68000.00, '2027-06-30', 'presion alta', 4, 7, 9),
+(86, NULL, 'Víctor Rojas', '1996-02-16', 'España', 'Centrocampista', 'Mediocentro destructor', 'Mediapunta', 'derecho', 170, 110000.00, 11000.00, '2026-06-30', 'posesion', 8, 6, 4),
+(87, NULL, 'Lucas Marín', '1999-02-09', 'Marruecos', 'Delantero', 'Killer (rematador)', 'Extremo izquierdo', 'derecho', 189, 270000.00, 31000.00, '2028-06-30', 'presion alta', 10, 10, 9),
+(88, NULL, 'Aitor Aguado', '1996-01-21', 'Uruguay', 'Delantero', 'Killer (rematador)', 'Mediapunta', 'izquierdo', 185, 200000.00, 28000.00, '2027-06-30', 'posesion', 3, 9, 7),
+(89, NULL, 'Sergio Santana', '2008-11-20', 'España', 'Delantero', 'Extremo trabajador', NULL, 'derecho', 180, 30000.00, 3000.00, '2028-06-30', 'directo', 6, 6, 6),
+(90, NULL, 'Manuel Cortés', '2003-08-22', 'España', 'Delantero', 'Delantero de presión', 'Extremo izquierdo', 'derecho', 183, 50000.00, 4000.00, '2029-06-30', 'presion alta', 5, 7, 10);
+INSERT INTO stats_jugador (id_jugador, temporada, club, partidos, minutos, goles, asistencias, nota_media) VALUES
+(1, '2024/25', 'CD Ribera del Tajo', 32, 1856, 0, 0, 6.68),
+(1, '2025/26', 'CD Ribera del Tajo', 28, 1484, 0, 0, 6.99),
+(2, '2024/25', 'CD Ribera del Tajo', 17, 1479, 0, 0, 7.30),
+(2, '2025/26', 'CD Ribera del Tajo', 19, 1121, 0, 0, 7.54),
+(3, '2024/25', 'CD Ribera del Tajo', 23, 1932, 2, 0, 7.37),
+(3, '2025/26', 'CD Ribera del Tajo', 32, 2784, 0, 0, 7.27),
+(4, '2024/25', 'CD Ribera del Tajo', 13, 715, 1, 2, 6.02),
+(4, '2025/26', 'CD Ribera del Tajo', 23, 1150, 3, 4, 7.35),
+(5, '2024/25', 'CD Ribera del Tajo', 9, 675, 2, 1, 6.70),
+(5, '2025/26', 'CD Ribera del Tajo', 10, 790, 0, 0, 7.59),
+(6, '2024/25', 'CD Ribera del Tajo', 7, 560, 0, 0, 7.38),
+(6, '2025/26', 'CD Ribera del Tajo', 11, 748, 1, 1, 7.75),
+(7, '2024/25', 'CD Ribera del Tajo', 7, 441, 0, 4, 7.77),
+(7, '2025/26', 'CD Ribera del Tajo', 35, 2380, 1, 1, 6.55),
+(8, '2024/25', 'CD Ribera del Tajo', 20, 1240, 1, 0, 6.92),
+(8, '2025/26', 'CD Ribera del Tajo', 7, 301, 4, 0, 6.56),
+(9, '2024/25', 'CD Ribera del Tajo', 29, 1508, 7, 7, 6.61),
+(9, '2025/26', 'CD Ribera del Tajo', 27, 1377, 3, 2, 6.79),
+(10, '2024/25', 'CD Ribera del Tajo', 10, 490, 7, 5, 7.09),
+(10, '2025/26', 'CD Ribera del Tajo', 16, 1232, 2, 3, 6.88),
+(11, '2024/25', 'CD Ribera del Tajo', 13, 923, 12, 1, 7.57),
+(11, '2025/26', 'CD Ribera del Tajo', 13, 1001, 15, 7, 6.85),
+(12, '2024/25', 'CD Ribera del Tajo', 26, 1560, 6, 6, 7.47),
+(12, '2025/26', 'CD Ribera del Tajo', 11, 715, 9, 5, 6.35),
+(13, '2024/25', 'CD Ribera del Tajo', 10, 480, 6, 2, 6.40),
+(13, '2025/26', 'CD Ribera del Tajo', 31, 2015, 14, 0, 6.03),
+(14, '2024/25', 'UD Sierra Norte', 13, 1105, 0, 0, 6.24),
+(14, '2025/26', 'UD Sierra Norte', 15, 1095, 0, 0, 6.11),
+(15, '2024/25', 'UD Sierra Norte', 12, 888, 0, 0, 6.22),
+(15, '2025/26', 'UD Sierra Norte', 8, 368, 0, 0, 7.06),
+(16, '2024/25', 'UD Sierra Norte', 32, 2752, 1, 0, 7.16),
+(16, '2025/26', 'UD Sierra Norte', 13, 598, 0, 1, 6.95),
+(17, '2024/25', 'UD Sierra Norte', 27, 1755, 0, 1, 6.38),
+(17, '2025/26', 'UD Sierra Norte', 30, 2640, 2, 1, 6.23),
+(18, '2024/25', 'UD Sierra Norte', 23, 1495, 2, 1, 7.56),
+(18, '2025/26', 'UD Sierra Norte', 28, 1316, 3, 0, 7.30),
+(19, '2024/25', 'UD Sierra Norte', 35, 1540, 1, 1, 7.13),
+(19, '2025/26', 'UD Sierra Norte', 9, 594, 0, 0, 7.39),
+(20, '2024/25', 'UD Sierra Norte', 25, 1400, 1, 0, 7.65),
+(20, '2025/26', 'UD Sierra Norte', 6, 294, 5, 1, 7.52),
+(21, '2024/25', 'UD Sierra Norte', 5, 315, 1, 8, 7.08),
+(21, '2025/26', 'UD Sierra Norte', 21, 987, 3, 9, 7.55),
+(22, '2024/25', 'UD Sierra Norte', 13, 689, 6, 5, 7.32),
+(22, '2025/26', 'UD Sierra Norte', 13, 663, 3, 7, 6.84),
+(23, '2024/25', 'UD Sierra Norte', 30, 1260, 0, 2, 7.52),
+(23, '2025/26', 'UD Sierra Norte', 25, 1450, 2, 7, 6.48),
+(24, '2024/25', 'UD Sierra Norte', 9, 720, 13, 4, 6.73),
+(24, '2025/26', 'UD Sierra Norte', 7, 399, 15, 3, 6.70),
+(25, '2024/25', 'UD Sierra Norte', 8, 656, 7, 4, 6.66),
+(25, '2025/26', 'UD Sierra Norte', 34, 1360, 11, 5, 7.25),
+(26, '2024/25', 'UD Sierra Norte', 19, 1007, 10, 6, 6.84),
+(26, '2025/26', 'UD Sierra Norte', 5, 395, 14, 4, 7.49),
+(27, '2024/25', 'Atlético Vega Alta', 24, 1008, 0, 0, 6.75),
+(27, '2025/26', 'Atlético Vega Alta', 20, 960, 0, 0, 6.70),
+(28, '2024/25', 'Atlético Vega Alta', 29, 1798, 0, 0, 6.94),
+(28, '2025/26', 'Atlético Vega Alta', 7, 574, 0, 0, 7.05),
+(29, '2024/25', 'Atlético Vega Alta', 33, 2178, 1, 0, 6.01),
+(29, '2025/26', 'Atlético Vega Alta', 36, 2376, 0, 1, 6.30),
+(30, '2024/25', 'Atlético Vega Alta', 5, 355, 3, 4, 6.47),
+(30, '2025/26', 'Atlético Vega Alta', 16, 1136, 0, 2, 7.54),
+(31, '2024/25', 'Atlético Vega Alta', 18, 792, 3, 3, 6.49),
+(31, '2025/26', 'Atlético Vega Alta', 15, 1200, 3, 3, 7.07),
+(32, '2024/25', 'Atlético Vega Alta', 10, 580, 1, 3, 7.16),
+(32, '2025/26', 'Atlético Vega Alta', 30, 2040, 1, 4, 7.04),
+(33, '2024/25', 'Atlético Vega Alta', 18, 954, 1, 6, 6.75),
+(33, '2025/26', 'Atlético Vega Alta', 15, 750, 1, 1, 7.58),
+(34, '2024/25', 'Atlético Vega Alta', 22, 1914, 7, 0, 7.15),
+(34, '2025/26', 'Atlético Vega Alta', 28, 1372, 2, 4, 6.61),
+(35, '2024/25', 'Atlético Vega Alta', 25, 1775, 3, 7, 6.39),
+(35, '2025/26', 'Atlético Vega Alta', 25, 1225, 0, 5, 7.79),
+(36, '2024/25', 'Atlético Vega Alta', 9, 396, 5, 0, 6.77),
+(36, '2025/26', 'Atlético Vega Alta', 28, 2240, 4, 0, 7.14),
+(37, '2024/25', 'Atlético Vega Alta', 25, 1175, 16, 0, 7.44),
+(37, '2025/26', 'Atlético Vega Alta', 9, 567, 8, 0, 7.61),
+(38, '2024/25', 'Atlético Vega Alta', 9, 702, 7, 0, 6.21),
+(38, '2025/26', 'Atlético Vega Alta', 26, 2210, 16, 4, 6.66),
+(39, '2024/25', 'Atlético Vega Alta', 27, 1917, 7, 1, 6.63),
+(39, '2025/26', 'Atlético Vega Alta', 7, 560, 11, 0, 7.09),
+(40, '2024/25', 'Racing Costa Brava', 20, 880, 0, 0, 6.39),
+(40, '2025/26', 'Racing Costa Brava', 29, 2349, 0, 0, 6.59),
+(41, '2024/25', 'Racing Costa Brava', 23, 1127, 0, 0, 6.60),
+(41, '2025/26', 'Racing Costa Brava', 22, 1716, 0, 0, 7.53),
+(42, '2024/25', 'Racing Costa Brava', 32, 2784, 2, 2, 6.58),
+(42, '2025/26', 'Racing Costa Brava', 32, 1408, 1, 2, 6.72),
+(43, '2024/25', 'Racing Costa Brava', 18, 1134, 0, 2, 6.28),
+(43, '2025/26', 'Racing Costa Brava', 29, 2349, 2, 0, 6.84),
+(44, '2024/25', 'Racing Costa Brava', 10, 570, 3, 3, 6.80),
+(44, '2025/26', 'Racing Costa Brava', 17, 1411, 0, 2, 6.14),
+(45, '2024/25', 'Racing Costa Brava', 32, 1408, 2, 4, 7.14),
+(45, '2025/26', 'Racing Costa Brava', 32, 1728, 1, 3, 7.78),
+(46, '2024/25', 'Racing Costa Brava', 12, 864, 7, 7, 6.20),
+(46, '2025/26', 'Racing Costa Brava', 36, 1764, 4, 4, 6.31),
+(47, '2024/25', 'Racing Costa Brava', 14, 560, 4, 5, 6.04),
+(47, '2025/26', 'Racing Costa Brava', 15, 1245, 7, 7, 6.93),
+(48, '2024/25', 'Racing Costa Brava', 36, 2592, 6, 9, 6.97),
+(48, '2025/26', 'Racing Costa Brava', 27, 1620, 5, 0, 6.65),
+(49, '2024/25', 'Racing Costa Brava', 23, 1863, 3, 0, 6.98),
+(49, '2025/26', 'Racing Costa Brava', 36, 2592, 3, 2, 7.40),
+(50, '2024/25', 'Racing Costa Brava', 34, 1496, 9, 3, 6.08),
+(50, '2025/26', 'Racing Costa Brava', 17, 816, 2, 7, 7.11),
+(51, '2024/25', 'Racing Costa Brava', 18, 1080, 9, 5, 6.86),
+(51, '2025/26', 'Racing Costa Brava', 36, 2484, 10, 5, 6.16),
+(52, '2024/25', 'Racing Costa Brava', 12, 768, 11, 3, 6.16),
+(52, '2025/26', 'Racing Costa Brava', 35, 1995, 7, 3, 6.21),
+(53, '2024/25', 'SD Valle del Ebro', 18, 1278, 0, 0, 7.39),
+(53, '2025/26', 'SD Valle del Ebro', 24, 1680, 0, 0, 6.16),
+(54, '2024/25', 'SD Valle del Ebro', 22, 1386, 0, 0, 7.31),
+(54, '2025/26', 'SD Valle del Ebro', 22, 1232, 0, 0, 7.40),
+(55, '2024/25', 'SD Valle del Ebro', 22, 1122, 2, 2, 7.49),
+(55, '2025/26', 'SD Valle del Ebro', 17, 1037, 1, 4, 7.74),
+(56, '2024/25', 'SD Valle del Ebro', 35, 2030, 0, 3, 6.71),
+(56, '2025/26', 'SD Valle del Ebro', 35, 1540, 1, 1, 6.71),
+(57, '2024/25', 'SD Valle del Ebro', 9, 405, 1, 2, 6.97),
+(57, '2025/26', 'SD Valle del Ebro', 27, 2349, 1, 0, 7.79),
+(58, '2024/25', 'SD Valle del Ebro', 28, 1372, 2, 0, 6.58),
+(58, '2025/26', 'SD Valle del Ebro', 10, 800, 0, 3, 6.12),
+(59, '2024/25', 'SD Valle del Ebro', 29, 1740, 5, 2, 6.37),
+(59, '2025/26', 'SD Valle del Ebro', 22, 1606, 3, 2, 7.29),
+(60, '2024/25', 'SD Valle del Ebro', 21, 1659, 0, 3, 7.45),
+(60, '2025/26', 'SD Valle del Ebro', 18, 720, 5, 1, 6.23),
+(61, '2024/25', 'SD Valle del Ebro', 33, 2079, 3, 8, 7.43),
+(61, '2025/26', 'SD Valle del Ebro', 23, 1633, 4, 9, 6.58),
+(62, '2024/25', 'SD Valle del Ebro', 28, 2212, 3, 7, 7.37),
+(62, '2025/26', 'SD Valle del Ebro', 17, 1445, 1, 3, 7.18),
+(63, '2024/25', 'SD Valle del Ebro', 33, 2079, 4, 5, 7.37),
+(63, '2025/26', 'SD Valle del Ebro', 8, 480, 13, 7, 6.26),
+(64, '2024/25', 'SD Valle del Ebro', 20, 1540, 14, 7, 6.82),
+(64, '2025/26', 'SD Valle del Ebro', 35, 1820, 2, 6, 6.84),
+(65, '2024/25', 'SD Valle del Ebro', 13, 858, 6, 2, 7.75),
+(65, '2025/26', 'SD Valle del Ebro', 31, 2480, 10, 3, 6.52),
+(66, '2024/25', 'CF Puerto Azul', 11, 781, 0, 0, 6.60),
+(66, '2025/26', 'CF Puerto Azul', 11, 660, 0, 0, 6.80),
+(67, '2024/25', 'CF Puerto Azul', 27, 2214, 0, 0, 7.22),
+(67, '2025/26', 'CF Puerto Azul', 10, 730, 0, 0, 7.07),
+(68, '2024/25', 'CF Puerto Azul', 6, 408, 0, 3, 6.62),
+(68, '2025/26', 'CF Puerto Azul', 6, 384, 3, 3, 6.55),
+(69, '2024/25', 'CF Puerto Azul', 22, 1496, 1, 4, 7.05),
+(69, '2025/26', 'CF Puerto Azul', 12, 828, 3, 2, 7.59),
+(70, '2024/25', 'CF Puerto Azul', 17, 1088, 3, 3, 7.21),
+(70, '2025/26', 'CF Puerto Azul', 20, 1360, 3, 2, 7.78),
+(71, '2024/25', 'CF Puerto Azul', 36, 2520, 1, 2, 7.37),
+(71, '2025/26', 'CF Puerto Azul', 19, 1273, 1, 2, 6.71),
+(72, '2024/25', 'CF Puerto Azul', 10, 470, 3, 7, 6.33),
+(72, '2025/26', 'CF Puerto Azul', 8, 480, 0, 5, 6.32),
+(73, '2024/25', 'CF Puerto Azul', 31, 2542, 7, 8, 6.47),
+(73, '2025/26', 'CF Puerto Azul', 17, 1377, 1, 6, 6.63),
+(74, '2024/25', 'CF Puerto Azul', 16, 1408, 2, 5, 6.59),
+(74, '2025/26', 'CF Puerto Azul', 33, 1947, 7, 0, 7.70),
+(75, '2024/25', 'CF Puerto Azul', 13, 559, 2, 2, 7.07),
+(75, '2025/26', 'CF Puerto Azul', 18, 1188, 6, 9, 6.13),
+(76, '2024/25', 'CF Puerto Azul', 29, 2233, 12, 1, 6.98),
+(76, '2025/26', 'CF Puerto Azul', 11, 836, 10, 3, 7.24),
+(77, '2024/25', 'CF Puerto Azul', 34, 1972, 11, 2, 7.32),
+(77, '2025/26', 'CF Puerto Azul', 5, 210, 6, 4, 6.89),
+(78, '2024/25', 'CF Puerto Azul', 15, 990, 14, 0, 7.08),
+(78, '2025/26', 'CF Puerto Azul', 36, 2016, 6, 5, 7.02),
+(79, '2024/25', 'Sin equipo', 7, 490, 0, 0, 6.20),
+(79, '2025/26', 'Sin equipo', 7, 406, 0, 0, 6.87),
+(80, '2024/25', 'Sin equipo', 7, 392, 0, 1, 7.73),
+(80, '2025/26', 'Sin equipo', 16, 928, 0, 3, 6.99),
+(81, '2024/25', 'Sin equipo', 36, 2124, 1, 1, 6.24),
+(81, '2025/26', 'Sin equipo', 26, 1066, 1, 4, 6.79),
+(82, '2024/25', 'Sin equipo', 7, 399, 1, 1, 7.43),
+(82, '2025/26', 'Sin equipo', 30, 2220, 3, 1, 6.14),
+(83, '2024/25', 'Sin equipo', 6, 336, 1, 5, 6.51),
+(83, '2025/26', 'Sin equipo', 33, 2079, 0, 0, 7.56),
+(84, '2024/25', 'Sin equipo', 36, 2880, 7, 4, 6.96),
+(84, '2025/26', 'Sin equipo', 10, 420, 1, 0, 7.75),
+(85, '2024/25', 'Sin equipo', 13, 546, 3, 5, 7.77),
+(85, '2025/26', 'Sin equipo', 36, 2556, 2, 6, 7.58),
+(86, '2024/25', 'Sin equipo', 36, 2916, 2, 5, 6.36),
+(86, '2025/26', 'Sin equipo', 9, 585, 1, 3, 6.80),
+(87, '2024/25', 'Sin equipo', 6, 252, 3, 2, 6.69),
+(87, '2025/26', 'Sin equipo', 32, 1504, 4, 5, 7.27),
+(88, '2024/25', 'Sin equipo', 13, 793, 15, 0, 6.74),
+(88, '2025/26', 'Sin equipo', 33, 2178, 3, 5, 7.03),
+(89, '2024/25', 'Sin equipo', 17, 1394, 12, 4, 6.08),
+(89, '2025/26', 'Sin equipo', 15, 915, 14, 7, 7.78),
+(90, '2024/25', 'Sin equipo', 17, 901, 15, 1, 6.31),
+(90, '2025/26', 'Sin equipo', 23, 2001, 11, 4, 7.58);
+SET FOREIGN_KEY_CHECKS=1;
