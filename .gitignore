@@ -18,3 +18,5 @@ desktop.ini
 
 # Claves secretas (API) — NUNCA subir a GitHub
 includes/api_config.php
+
+includes/config.php

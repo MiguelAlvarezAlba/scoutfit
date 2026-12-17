@@ -1,6 +1,7 @@
 <?php
+require_once __DIR__ . "/config.php";
 
-$central = new mysqli("localhost", "root", "", "scoutfit_central");
+$central = new mysqli(BD_HOST, BD_USUARIO, BD_CLAVE, "scoutfit_central");
 
 if ($central->connect_error) {
     die("Error de conexión: " . $central->connect_error);
